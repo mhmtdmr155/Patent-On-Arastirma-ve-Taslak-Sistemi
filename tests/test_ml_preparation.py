@@ -276,7 +276,7 @@ def test_t12_ml_readiness_partial_and_ready_transitions():
         mock_queue_partial[i]["human_relevance_label"] = "1" if i % 2 == 0 else "0"
         mock_queue_partial[i]["review_status"] = "REVIEWED"
         mock_queue_partial[i]["reviewer_id"] = "reviewer_test"
-        mock_queue_partial[i]["reviewed_at"] = "2026-11-05T12:00:00"
+        mock_queue_partial[i]["reviewed_at"] = "2026-11-05T12:00:00+00:00"
     mock_ds_partial.queue = mock_queue_partial
 
     readiness_part = assess_ml_readiness(mock_ds_partial, min_labels_required=50)
@@ -302,7 +302,7 @@ def test_t12_ml_readiness_partial_and_ready_transitions():
         mock_queue_ready[i]["human_relevance_label"] = "2" if count % 3 == 0 else ("1" if count % 3 == 1 else "0")
         mock_queue_ready[i]["review_status"] = "REVIEWED"
         mock_queue_ready[i]["reviewer_id"] = "reviewer_test"
-        mock_queue_ready[i]["reviewed_at"] = "2026-11-05T12:00:00"
+        mock_queue_ready[i]["reviewed_at"] = "2026-11-05T12:00:00+00:00"
     mock_ds_ready.queue = mock_queue_ready
 
     readiness_ready = assess_ml_readiness(mock_ds_ready, min_labels_required=50)

@@ -1,0 +1,219 @@
+{
+  "plan_version": "EXP_PLAN_PAT0700_D01_R01_V1",
+  "task_code": "PAT-0700-D01-R01",
+  "pre_registered_before_human_labels": true,
+  "structural_diagnostics_only_not_model_performance": true,
+  "frozen_pool_manifest_path": "artifacts/PAT-0700-D01_general_pool_manifest.csv",
+  "frozen_pool_manifest_sha256": "802e8a4cc9495bc99f73eb6819adc3b3199fab6d0fbae927c4cb667e3aaa2b55",
+  "total_frozen_pairs": 220,
+  "total_queries": 20,
+  "family_audit_evaluation_group_drift_count": 0,
+  "conflicting_verified_unknown_links_in_corpus": 0,
+  "query_partition": {
+    "dev_and_cv_queries": [
+      "GMQ-01",
+      "GMQ-02",
+      "GMQ-04",
+      "GMQ-05",
+      "GMQ-07",
+      "GMQ-08",
+      "GMQ-10",
+      "GMQ-11",
+      "GMQ-13",
+      "GMQ-14",
+      "GMQ-16",
+      "GMQ-17",
+      "GMQ-19"
+    ],
+    "dev_pairs_count": 143,
+    "pilot_session_01_queries": [
+      "GMQ-01",
+      "GMQ-04",
+      "GMQ-07",
+      "GMQ-10",
+      "GMQ-13",
+      "GMQ-16",
+      "GMQ-19"
+    ],
+    "pilot_overlap_with_locked_test_queries": [],
+    "locked_final_test_queries": [
+      "GMQ-03",
+      "GMQ-06",
+      "GMQ-09",
+      "GMQ-12",
+      "GMQ-15",
+      "GMQ-18",
+      "GMQ-20"
+    ],
+    "locked_final_test_pairs_count": 77,
+    "isolation_rule": "LOCKED_FINAL_TEST_QUERIES (1 per domain across 7 domains = 77 pairs) MUST NEVER be used for pilot calibration, feature selection, hyperparameter tuning, or model selection."
+  },
+  "protocols": {
+    "protocol_A_query_aware_cv_on_dev": {
+      "n_splits": 4,
+      "zero_query_leakage": true,
+      "folds": [
+        {
+          "fold": 1,
+          "train_pairs": 99,
+          "val_pairs": 44,
+          "train_queries": 9,
+          "val_queries": 4
+        },
+        {
+          "fold": 2,
+          "train_pairs": 110,
+          "val_pairs": 33,
+          "train_queries": 10,
+          "val_queries": 3
+        },
+        {
+          "fold": 3,
+          "train_pairs": 110,
+          "val_pairs": 33,
+          "train_queries": 10,
+          "val_queries": 3
+        },
+        {
+          "fold": 4,
+          "train_pairs": 110,
+          "val_pairs": 33,
+          "train_queries": 10,
+          "val_queries": 3
+        }
+      ]
+    },
+    "protocol_B_family_aware_cv_on_dev": {
+      "n_splits": 3,
+      "zero_family_or_cluster_leakage": true,
+      "folds": [
+        {
+          "fold": 1,
+          "train_pairs": 95,
+          "val_pairs": 48,
+          "train_groups": 81,
+          "val_groups": 41
+        },
+        {
+          "fold": 2,
+          "train_pairs": 95,
+          "val_pairs": 48,
+          "train_groups": 81,
+          "val_groups": 41
+        },
+        {
+          "fold": 3,
+          "train_pairs": 96,
+          "val_pairs": 47,
+          "train_groups": 82,
+          "val_groups": 40
+        }
+      ]
+    },
+    "protocol_C_joint_2d_default_on_220": {
+      "protocol": "DISJOINT_2D_HOLDOUT_WITH_BOUNDARY_EXCLUSION",
+      "bipartite_components_count": 1,
+      "train_pairs_count": 165,
+      "test_pairs_count": 38,
+      "dropped_cross_boundary_count": 17,
+      "dropped_cross_boundary_pair_ids": [
+        "GMQ-05_US20160139885A1",
+        "GMQ-05_US20160162849A1",
+        "GMQ-05_US20160135909A1",
+        "GMQ-05_US20170214545A1",
+        "GMQ-06_US7133749B2",
+        "GMQ-06_US20160192428A1",
+        "GMQ-06_US20160218945A1",
+        "GMQ-06_US11457576B2",
+        "GMQ-06_US20160315850A1",
+        "GMQ-10_US20160128637A1",
+        "GMQ-10_US20160171681A1",
+        "GMQ-10_US10025284B2",
+        "GMQ-15_US20170207968A1",
+        "GMQ-15_US7836910B2",
+        "GMQ-20_US20160130233A1",
+        "GMQ-20_US20160159941A1",
+        "GMQ-20_US20160199249A1"
+      ],
+      "boundary_note": "Single dense bipartite component (1) prevented full-retention 2D CV; enforced strict disjoint 2D holdout by excluding 17 cross-boundary pairs (fallback to separate Protocol A & Protocol B K-Fold CV when full retention is required)."
+    },
+    "protocol_C_locked_test_2d_strict": {
+      "train_dev_pairs_count": 121,
+      "locked_test_pairs_count": 55,
+      "shared_evaluation_groups_across_dev_and_locked_test": [
+        "FAM_US_DRESSELHAUS_SOIL_01",
+        "FAM_US_IRR_WIRELESS_01",
+        "GOOGLE_FAM_34914859",
+        "GOOGLE_FAM_38862584",
+        "GOOGLE_FAM_50931840",
+        "UNKNOWN_US20160130233A1",
+        "UNKNOWN_US20160152895A1",
+        "UNKNOWN_US20160159941A1",
+        "UNKNOWN_US20160187318A1",
+        "UNKNOWN_US20160199249A1",
+        "UNKNOWN_US20160218945A1",
+        "UNKNOWN_US20160224461A1",
+        "UNKNOWN_US20160226005A1",
+        "UNKNOWN_US20160315850A1",
+        "UNKNOWN_US20170193232A1",
+        "UNKNOWN_US20170204253A1",
+        "UNKNOWN_US20170207968A1",
+        "UNKNOWN_US20170208052A1",
+        "UNKNOWN_US20170214545A1"
+      ],
+      "dropped_cross_boundary_count": 44,
+      "dropped_cross_boundary_pair_ids": [
+        "GMQ-01_US7133749B2",
+        "GMQ-01_US20160224461A1",
+        "GMQ-02_US7836910B2",
+        "GMQ-02_US9241451B2",
+        "GMQ-02_US8671969B2",
+        "GMQ-02_US20170207968A1",
+        "GMQ-02_US20160159941A1",
+        "GMQ-03_US9301461B2",
+        "GMQ-03_US7844368B2",
+        "GMQ-03_US20170214545A1",
+        "GMQ-03_US20170193232A1",
+        "GMQ-03_US20160226005A1",
+        "GMQ-04_US20170208052A1",
+        "GMQ-05_US20170214545A1",
+        "GMQ-06_US7133749B2",
+        "GMQ-06_US20160218945A1",
+        "GMQ-06_US20160315850A1",
+        "GMQ-07_US20160199249A1",
+        "GMQ-07_US20170193232A1",
+        "GMQ-08_US7844368B2",
+        "GMQ-09_US20160187318A1",
+        "GMQ-09_US8104498B2",
+        "GMQ-09_US20160315850A1",
+        "GMQ-09_US20160152895A1",
+        "GMQ-10_US20170204253A1",
+        "GMQ-11_US20160187318A1",
+        "GMQ-12_US20170208052A1",
+        "GMQ-12_US10716269B2",
+        "GMQ-14_US11064664B2",
+        "GMQ-14_US20160130233A1",
+        "GMQ-15_US20170207968A1",
+        "GMQ-15_US7836910B2",
+        "GMQ-15_US20170204253A1",
+        "GMQ-16_US20160218945A1",
+        "GMQ-16_US7133749B2",
+        "GMQ-16_US20160315850A1",
+        "GMQ-16_US20160226005A1",
+        "GMQ-18_US20160224461A1",
+        "GMQ-18_US9301461B2",
+        "GMQ-19_US20160152895A1",
+        "GMQ-19_US9301461B2",
+        "GMQ-20_US20160130233A1",
+        "GMQ-20_US20160159941A1",
+        "GMQ-20_US20160199249A1"
+      ]
+    }
+  },
+  "scientific_evaluation_rules": [
+    "Missing/unlabeled candidates MUST NEVER be treated as label 0 (negative).",
+    "Incomplete locked test queries (< 100% of 11 candidates labeled) MUST NOT produce ranking metrics (NDCG/MAP/Recall@K).",
+    "ZERO_BM25_CONTROL means outside positive BM25 passage hits (score <= 0.0 / non-candidate), NOT irrelevant human ground truth.",
+    "Recall@K inside this 220-pair frozen candidate pool is relative pool recall ONLY, never universal patent corpus recall."
+  ]
+}

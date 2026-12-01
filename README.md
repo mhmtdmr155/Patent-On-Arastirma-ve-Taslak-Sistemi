@@ -3,123 +3,90 @@
 **Proje Sahibi:** Mehmet Demir  
 **Kurum:** Kahramanmaraş Sütçü İmam Üniversitesi (KSÜ), Mühendislik ve Mimarlık Fakültesi, Bilgisayar Mühendisliği Bölümü  
 **Çalışma Türü:** Lisans Bitirme Projesi (Bireysel Çalışma)  
-**Hedef Repository:** `mhmtdmr155/Patent-On-Arastirma-ve-Taslak-Sistemi` (Private)
+**Hedef Repository:** `mhmtdmr155/Patent-On-Arastirma-ve-Taslak-Sistemi` (`main` dalı — 2026-12-01 kullanıcı kararıyla repository `PUBLIC` olarak kalacak ve yalnızca kamuya açık yayına uygun güvenlik taramasından geçmiş kod/test/belgeler gönderilecektir)
 
 ---
 
 ## 1. Proje Amacı ve Hukuki Kapsam Sınırları
-Bu bitirme projesinin temel amacı; buluş sahipleri, araştırmacılar ve Ar-Ge mühendisleri için patent ön araştırma sürecini hızlandıran, taranan patent havuzu üzerinden metinsel benzerlik ve ilgililik analizi sunan ve doğrulanmış kaynak pasajlarına dayalı bir patent ön taslağı hazırlayan yapay zekâ destekli bütünleşik bir karar destek sistemi geliştirmektir.
+Bu bitirme projesinin temel amacı; buluş sahipleri, araştırmacılar ve Ar-Ge mühendisleri için **tamamen yerel öncelikli (local-first) ve sıfır maliyetli** bir patent ön araştırma, metinsel benzerlik sıralama ve kaynaklı taslak hazırlama karar destek sistemi geliştirmektir.
 
 > [!IMPORTANT]
-> **Hukuki Kapsam Uyarısı:**
-> Bu sistem bir hukuki karar mercii, resmi patent vekili veya patent tescil kurumu değildir. Sistem;
-> *   *"Bu buluş kesinlikle yenidir",*
-> *   *"Bu buluş kesinlikle patentlenebilir",*
-> *   *"Bu patent kesin olarak ihlal edilmiştir"*
-> gibi bağlayıcı hukuki veya tescil niteliğinde kararlar **vermez**. Yalnızca Ar-Ge mühendislerine ve araştırmacılara ön araştırma, metinsel benzerlik kıyaslaması ve taslak hazırlama desteği sağlar. Patent istemlerinin (claims) hazırlanması ilk sürümün kapsamı dışındadır.
+> **Hukuki Kapsam ve Sıfır Yanlış Yenilik Uyarısı:**
+> Bu sistem resmi bir patent ofisi (TÜRKPATENT, USPTO, EPO), patent vekili veya hukuki karar mercii değildir. Taranan yerel veya harici kaynaklarda benzer patent bulunamaması durumunda asla *"bu buluş kesinlikle yenidir"* veya *"kesinlikle patentlenebilir"* iddiasında **bulunmaz**; her sorguda `CoverageReport` sözleşmesiyle taranan kapsamı, alan temsil düzeyini ve hukuki sınırları açıkça raporlar.
 
 ---
 
-## 2. Üç Temel Çalışma Katmanı
+## 2. Mimari: Katman A / Katman B / Katman C, Katalog vs Korpus Farkı
 
-1.  **Katman 1 — Patent Arama, BM25 ve Makine Öğrenimi Yeniden Sıralama:**
-    34 patentlik doğrulanmış korpus ve 1504 pasaj chunk'ı üzerinde BM25Okapi leksikal arama motoru ile en ilgili adaylar çıkarılır. İnsan denetimli ilgililik etiketleri (`0`, `1`, `2`) ile eğitilecek scikit-learn tabanlı Logistic Regression modeli, TF-IDF ve metin benzerlik öznitelikleriyle adayları yeniden sıralar. İlk 5 patent şeffaf kaynak pasajları ve atıflarla kullanıcıya sunulur.
-2.  **Katman 2 — RAG Destekli Patent Ön Taslağı Üretimi:**
-    Kullanıcının girdiği buluş açıklaması ve Katman 1'den elde edilen doğrulanmış patent pasajları bağlam (context) olarak verilerek Retrieval-Augmented Generation (RAG) yaklaşımıyla 4 bölümlü patent ön taslağı üretilir:
-    *   *Buluş Özeti*
-    *   *Teknik Alan*
-    *   *Mevcut Teknik (Önceki Teknik / Arka Plan)*
-    *   *Ayrıntılı Açıklama*
-3.  **Katman 3 — Bilimsel Değerlendirme ve Kıyaslama:**
-    Arama başarımında salt BM25 ile ML reranker modeli; taslak üretiminde ise salt LLM (LLM-only) çıktısı ile RAG destekli LLM çıktısı bilimsel metriklerle kıyaslanır.
+| Katman / Bileşen | Kaynak ve Boyut | Rol ve Yetki Sınırı |
+|---|---|---|
+| **Katman A — Geniş Metadata Kataloğu** (`PatentCatalogSearcher`) | `data/catalog/patent_catalog.sqlite` (`26.857` kayıt: `26.248` HUPD metadata + `609` yerel korpus kaydı) | SQLite FTS5 (`BROAD_DISCOVERY`, `OR` / `AND` modları, CPC A–H teknik alan taraması). **Tam metin veya RAG kanıtı değildir**; eski statik DB etiketi (`575`) çalışma zamanında doğrulanmış etkin sayılardan ayrı raporlanır. |
+| **Katman B — Doğrulanmış Yerel Tam Metin Korpusu** (`BM25SearchEngine`) | **Baseline V1** (`34` patent / `1.504` pasaj), **Multidomain V2** (`109` patent / `5.438` pasaj), **General V3 Combined** (`609` patent / `37.506` pasaj) | `BM25Okapi` (`rank-bm25`) ve Unicode/TR sözlük normalizasyonu ile pasaj düzeyinde kanıt araması (`TECHNICAL_EVIDENCE_SEARCH`). Kalite ayrımı: `560` doğrulanmış HUPD tam metin (`CLAIMS_AND_DESCRIPTION_VERIFIED`, `rag_evidence_eligible=True`) ve `49` Google Patents HTML aynası (`HTML_SNIPPET_VERIFIED_ONLY`, `rag_evidence_eligible=False`). |
+| **Katman C — Harici Keşif** (`USPTOOpenDataPortalProvider`) | İzinli USPTO ODP istemcisi | Varsayılan **kapalıdır (`API_KEY_REQUIRED`)**; yalnızca kullanıcı açıkça onayladığında (`user_confirmed=True`) metadata keşfi yapar, skorları yerel BM25 ile karıştırılmaz. |
+
+**Katalog vs Tam Metin Korpusu Farkı:** `patent_catalog.sqlite` 26.857 patentin yalnızca başlık, özet, CPC ve başvuru/yayın metadata özetini tarar; tam istem (`claims`) ve detaylı açıklama (`description`) pasajları yalnızca `BM25SearchEngine` üzerindeki doğrulanmış tam metin korpusunda (General V3'te `560` tam metin + `49` HTML ön-parça) bulunur.
 
 ---
 
-## 3. Kullanılan Temel Teknolojiler
-*   **Programlama Dili:** Python 3.12 (64-bit)
-*   **Kullanıcı Arayüzü:** Streamlit
-*   **Bilgi Erişimi (Arama Motoru):** rank-bm25 (BM25Okapi) & Unicode Tokenizer
-*   **Makine Öğrenimi:** scikit-learn (TF-IDF, Logistic Regression, GroupKFold)
-*   **Veri Analizi ve İşleme:** pandas, numpy
-*   **Test Altyapısı:** pytest (200 test, %100 başarı)
-*   **Sürüm Kontrolü:** Git & GitHub CLI (main dalı, Private repo)
+## 3. Özgün ML Yeniden Sıralama (Reranker) ve Etiketleme Durumu
+*   **Mevcut Durum:** **`ML_NOT_TRAINED` (`0` gerçek insan etiketi; sentetik insan etiketi kesinlikle yasaktır).**
+*   **Dondurulmuş ML Veri Havuzu (`POOL_D`):** `GENERAL_V3` üzerinden gerçek BM25 ile örneklenmiş **`220` aday çift** (`7` teknik alan × `20` sorgu `GMQ-01..20` × `11` aday; **`28` dengeli pilot çift** `PILOT_SESSION_01`).
+*   **Ön Kayıtlı Bilimsel Deney Planı:** [artifacts/PAT-0700-D01-R01_experiment_plan.json](file:///docs/NEXT_SESSION_HANDOFF.md) içinde `13` geliştirme sorgusu (`143` çift) ile `7` kilitli final test sorgusu (`77` çift, pilot çakışması `0`) etiketleme başlamadan kilitlenmiştir.
+*   **Sızıntı ve Güvenlik Korumaları (`src/ml/`):**
+    *   `readiness.py`: Pilot/eğitim hazırlığını **yalnızca geliştirme (`dev`) etiketlerinden** hesaplar; donmuş deney planı SHA-256, `220` çift manifest üyeliği veya kilitli test sorguları eksik/değiştirilmiş ise fail-closed reddeder.
+    *   `family_audit.py`: `VERIFIED` ve `UNKNOWN` kayıtlar arasındaki kimlik/özet/başlık örtüşmelerini aynı `evaluation_group_id` altında birleştirir (`SUSPECTED_CLUSTER_UNVERIFIED`).
+    *   `label_store.py`: Süreçler arası `.lock` (canlı PID denetimli), bozuk CSV / eksik sütun / yinelenen başlık / PENDING çelişki reddi (`CorruptQueueError`), mikrosaniye monotonik `reviewed_at` ile eşzamanlı yazım koruması (`ConcurrentUpdateError`) ve yerel yedekleme sunar.
+    *   `tools/labeling_app.py`: Deterministik kör karıştırma sırası, `evidence_chunk_id` kullanmadan standart bölüm tabanlı pasaj seçimi, salt-okunur denetim modu ve Türkçe problem/mekanizma yardımcıları içerir.
 
 ---
 
-## 4. Proje Kurulumu ve Çalıştırma
+## 4. Kurulum, Çalıştırma ve Etiketleme Komutları
 
-### 4.1 Sanal Ortam Kurulumu
+### 4.1 Sanal Ortam ve Bağımlılık Doğrulaması
 ```powershell
-# 1. Sanal ortamı oluşturun ve etkinleştirin
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
-# 2. Bağımlılıkları yükleyin
 pip install -r requirements.txt
-pip check
+.\.venv\Scripts\python.exe -m pip check
 ```
 
-### 4.2 Veri Geri Yükleme ve Doğrulama
-Patent korpusu veri tabanı Git deposu dışında tutulmaktadır. Verilerin geri yüklenmesi veya yeniden üretimi için [docs/DATA_RESTORE.md](file:///docs/DATA_RESTORE.md) kılavuzuna bakın.
-Hızlı geri yükleme:
-```powershell
-.\.venv\Scripts\python.exe scripts/reprocess_corpus_d01.py
-```
-
-### 4.3 Uygulamaları Başlatma
-*   **Ana Patent Ön Araştırma Uygulaması:**
+### 4.2 Ana Uygulamalar ve Testler
+*   **Ana Patent Ön Araştırma Uygulaması (`app.py`):**
     ```powershell
-    streamlit run app.py
+    .\.venv\Scripts\python.exe -m streamlit run app.py
     ```
-*   **İnsan Denetimli Etiketleme Aracı:**
+*   **İnsan Denetimli Kör Etiketleme Aracı (`tools/labeling_app.py`):**
     ```powershell
-    streamlit run tools/labeling_app.py
+    .\.venv\Scripts\python.exe -m streamlit run tools/labeling_app.py
     ```
-
-### 4.4 Otomatik Testleri Çalıştırma
-```powershell
-# Tüm testleri (200 test) çalıştırma:
-.\.venv\Scripts\python.exe -m pytest -v
-```
+    *Kullanıcı rehberi:* [docs/turkish_labeling_guide.md](file:///docs/turkish_labeling_guide.md) (Tek Streamlit yazıcı oturumu kullanın; `28` pilot çifti tamamlamadan `7` kilitli final test sorgusuna geçmeyin).
+*   **Otomatik Doğrulama ve Gizli Veri Taraması:**
+    ```powershell
+    .\.venv\Scripts\python.exe -m pytest --collect-only
+    .\.venv\Scripts\python.exe -m pytest -v
+    .\.venv\Scripts\python.exe scripts/scan_secrets.py
+    ```
 
 ---
 
-## 5. Proje Klasör Mimarisi
-```text
-Patent_Bitirm/
-├── .env.example              # Güvenli ortam değişkeni şablonu
-├── .gitignore                # Hassas, geçici, veri ve arşiv dışlama kuralları
-├── GEMINI.md                 # Antigravity/Gemini kalıcı çalışma kuralları
-├── README.md                 # Proje tanıtım ve kılavuz dokümanı
-├── app.py                    # Ana Streamlit patent ön araştırma uygulaması
-├── data_manifest.json        # 34 patent / 1504 pasaj veri manifestosu
-├── sanitized_manifest.txt    # Sanitized doğrulanmış korpus manifestosu
-├── requirements.txt          # Doğrudan proje bağımlılıkları
-├── requirements-lock.txt     # Kilitli bağımlılık sürümleri
-├── artifacts/                # Denetim ve metadata çıktıları (patent_metadata_audit.csv)
-├── data/
-│   └── annotations/          # queries.csv (etiketleme kuyruğu ve ham veriler Git dışındadır)
-├── docs/                     # Sistem mimarisi, kurallar ve teknik raporlar
-│   ├── architecture.md       # Sistem mimarisi ve Session State modeli
-│   ├── DATA_RESTORE.md       # Veri kurtarma ve yeniden üretim kılavuzu
-│   ├── WORKFLOW_RULES.md     # Kalıcı Git ve çalışma akışı protokolü
-│   ├── data_quality_report.md # Veri kalite ve tamlık ölçüm raporu
-│   ├── domain_and_language_policy.md # İki dilli sorgu politikası
-│   ├── ml_preparation_report.md # ML hazırlık ve GroupKFold raporu
-│   ├── ml_relevance_design.md   # İlgililik modeli tasarım dokümanı
-│   ├── relevance_labeling_guide.md # Etiketleme kuralları kılavuzu
-│   └── source_feasibility.md # Patent veri kaynakları fizibilite raporu
-├── scripts/                  # Veri işleme, denetim ve yedekleme betikleri
-├── src/                      # Temel uygulama modülleri
-│   ├── data/                 # Veri boru hattı (schema, chunker, normalizer, family, pipeline)
-│   ├── ml/                   # ML hazırlık (dataset, label_store, features, splitting, readiness)
-│   └── retrieval/            # BM25 arama motoru ve Unicode tokenizer
-├── tests/                    # 14 test dosyası (200 test, %100 PASSED)
-└── tools/
-    └── labeling_app.py       # Yerel insan denetimli Streamlit etiketleme arayüzü
-```
+## 5. GitHub Dışında Tutulan Yerel Veri Bağımlılıkları
+Güvenlik, telif/lisans ve depo boyutu sınırları nedeniyle şu varlıklar `.gitignore` altında GitHub dışında tutulmaktadır:
+*   `.env` (gerçek API anahtarları / tokenlar) ve `.venv/`
+*   Ham patent dosyaları ve HTML/HUPD JSON aynaları (`data/raw/`, `data/staging/.../hupd_raw/`, `raw/`)
+*   İşlenmiş korpus JSONL dosyaları (`data/processed/*.jsonl`, `data/staging/**/*.jsonl`)
+*   Yerel SQLite veritabanı ikilileri (`data/catalog/patent_catalog.sqlite`, `*.db`)
+*   Aktif/emekli insan anotasyon kuyrukları ve yedekleri (`labeling_queue.csv`, `general_multidomain_labeling_queue.csv`, `balanced_candidate_pool_200.csv`, `multidomain_labeling_queue.csv`, `multidomain_retired_queue.csv`, `data/annotations/backups/`, `Patent_Bitirm_Data_Backup/`)
+*   Denetim ZIP paketleri (`artifacts/*.zip`) ve model ağırlıkları
+
+**Bilimsel Yeniden Üretilebilirlik İçin Depoda Korunanlar:** Etiketsiz donmuş manifest (`artifacts/PAT-0700-D01_general_pool_manifest.csv`), kilitli deney planı (`artifacts/PAT-0700-D01-R01_experiment_plan.json`), sorgu tanımları (`data/annotations/queries.csv`, `data/annotations/general_multidomain_queries.csv`) ve teknik durum/denetim raporları.
+
+Yerel veri geri yükleme detayları için [docs/DATA_RESTORE.md](file:///docs/DATA_RESTORE.md), güncel proje durumu için [docs/PROJECT_STATUS_LEDGER.md](file:///docs/PROJECT_STATUS_LEDGER.md) ve sıradaki oturum talimatları için [docs/NEXT_SESSION_HANDOFF.md](file:///docs/NEXT_SESSION_HANDOFF.md) dosyalarına bakınız.
 
 ---
 
-## 6. Kalıcı Çalışma Prensipleri
-Proje, ChatGPT koordinasyonunda ve Antigravity/Gemini uygulayıcılığında sürdürülmektedir. Ayrıntılı iş akışı kuralları ve gün sonu Git prosedürü için [docs/WORKFLOW_RULES.md](file:///docs/WORKFLOW_RULES.md) belgesini inceleyiniz.
+## 6. Mevcut Bilimsel Sınırlamalar
+1.  **ML Eğitilmemiş (`ML_NOT_TRAINED`):** Gerçek `0/1/2` insan etiketleri henüz toplanmadığı için BM25 vs öğrenilmiş reranker kıyası henüz yapılmamıştır.
+2.  **Dar Havuz & Göreli Recall@K:** `220` çiftlik havuzdaki `Recall@K` yalnızca bu örneklenmiş aday kümesi içindeki göreli sıralamayı ölçer; tüm patent evreni için mutlak tarama başarısı değildir.
+3.  **HTML Aynası Sınırlaması:** `49` HTML kaydı (`34` V1 + `15` V2) `HTML_SNIPPET_VERIFIED_ONLY` düzeyindedir ve RAG kanıtına uygun değildir (`rag_evidence_eligible=False`).
+4.  **Protocol C Çapraz Belge Kısıtı:** Kilitli `13 dev / 7 test` sorgu ayrımında katı 2B aile-sorgu izolasyonu uygulandığında çapraz belge paylaşımı nedeniyle `44` çift dışlanır (`121 dev / 55 kilitli test`).
+5.  **Harici Sağlayıcı Kapalı:** USPTO ODP (`API_KEY_REQUIRED`) anahtarsız çalıştırılmadığından harici canlı keşif henüz devre dışıdır.

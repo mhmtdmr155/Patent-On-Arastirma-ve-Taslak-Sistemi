@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-BACKUP_DIR = Path(r"C:\Users\mehme\Desktop\Patent_Bitirm_Data_Backup")
+BACKUP_DIR = ROOT_DIR / "Patent_Bitirm_Data_Backup"
 
 def get_sha256(path: Path) -> str:
     h = hashlib.sha256()
@@ -91,7 +91,7 @@ def backup_data():
     print(f"Target Directory: {BACKUP_DIR}")
     print(f"Total Files Backed Up: {manifest['total_files']}")
     print(f"Total Bytes Backed Up: {manifest['total_bytes']} bytes ({manifest['total_bytes'] / (1024*1024):.2f} MB)")
-    print("Backup Manifest: C:\\Users\\mehme\\Desktop\\Patent_Bitirm_Data_Backup\\backup_manifest.json")
+    print(f"Backup Manifest: {BACKUP_DIR / 'backup_manifest.json'}")
     print("======================================================================")
 
 if __name__ == "__main__":

@@ -1,0 +1,27 @@
+{
+  "report_type": "REAL_PRODUCTION_QUEUE_INTEGRITY",
+  "task_code": "PAT-0600-D01",
+  "timestamp_utc": "2026-11-21T00:04:23.711794+00:00",
+  "queue_file": "data/staging/multidomain_v2/multidomain_labeling_queue.csv",
+  "retired_queue_file": "data/staging/multidomain_v2/multidomain_retired_queue.csv",
+  "old_candidate_pairs_count": 330,
+  "new_candidate_pairs_count": 330,
+  "retired_pairs_count": 68,
+  "preserved_human_labels_count": 0,
+  "archived_human_labels_count": 0,
+  "active_human_labels_count": 0,
+  "unreviewed_pending_count": 330,
+  "verified_zero_synthetic_labels": true,
+  "strata_distribution": {
+    "HIGH_SCORE": 106,
+    "MID_SCORE": 82,
+    "CROSS_DOMAIN_CANDIDATE": 112,
+    "VERIFIED_ZERO_BM25": 30,
+    "ZERO_SCORE": 30
+  },
+  "pre_modification_sha256": "729304294AC2F8FE7C3B98A88DA094130726D560BF1985AB8CEE5FD8ECC5B8D7",
+  "post_modification_sha256": "729304294AC2F8FE7C3B98A88DA094130726D560BF1985AB8CEE5FD8ECC5B8D7",
+  "atomic_write_verified": true,
+  "data_loss_detected": false,
+  "test_isolation_verified": false
+}

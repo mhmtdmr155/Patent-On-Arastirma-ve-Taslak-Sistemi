@@ -69,10 +69,15 @@ outputs/
 
 # H. Hassas İnsan Anotasyon Verileri (Human Relevance Labels & Reviews)
 data/annotations/labeling_queue.csv
+data/annotations/general_multidomain_labeling_queue.csv
+data/annotations/balanced_candidate_pool_200.csv
 data/annotations/*backup*.csv
+data/annotations/backups/
 data/annotations/*export*.csv
 data/annotations/*.tmp
+data/annotations/*.lock
 !data/annotations/queries.csv
+!data/annotations/general_multidomain_queries.csv
 
 # I. Arşivler ve Denetim Paketleri
 *.zip
@@ -84,4 +89,18 @@ artifacts/*.zip
 
 # J. Yerel Veri Yedekleri ve Geçici Klasörler
 data/processed_backup*/
+Patent_Bitirm_Data_Backup/
+*_Data_Backup/
+
+# K. Çok Alanlı Pilot Geçici Verileri (Staging) ve Ham Veriler
+data/staging/
+
+# L. Yerel Büyük Patent Metadata Kataloğu ve Veritabanları (PAT-0600-D01)
+data/catalog/
+*.sqlite
+*.sqlite3
+*.db
+backups/
+
+
 

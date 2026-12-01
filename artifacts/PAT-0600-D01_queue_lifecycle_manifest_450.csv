@@ -1,0 +1,451 @@
+pair_id,query_id,publication_number,original_stratum,current_lifecycle_state,state_reason
+MDQ-001_US9847656B2,MDQ-001,US9847656B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US6983212B2,MDQ-001,US6983212B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US20160226270A1,MDQ-001,US20160226270A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US20170005482A1,MDQ-001,US20170005482A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US20160162849A1,MDQ-001,US20160162849A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US10664562B2,MDQ-001,US10664562B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US7836910B2,MDQ-001,US7836910B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US8104498B2,MDQ-001,US8104498B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US8671969B2,MDQ-001,US8671969B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-001_US9018907B2,MDQ-001,US9018907B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US9241451B2,MDQ-001,US9241451B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-001_US10716269B2,MDQ-001,US10716269B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-001_US11064664B2,MDQ-001,US11064664B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-001_US8849461B2,MDQ-001,US8849461B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-001_US8548761B2,MDQ-001,US8548761B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-002_US20160226270A1,MDQ-002,US20160226270A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US6983212B2,MDQ-002,US6983212B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20160294206A1,MDQ-002,US20160294206A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20170214016A1,MDQ-002,US20170214016A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20160149222A1,MDQ-002,US20160149222A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20160156069A1,MDQ-002,US20160156069A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20160190560A1,MDQ-002,US20160190560A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US9847656B2,MDQ-002,US9847656B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20160142110A1,MDQ-002,US20160142110A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20160172657A1,MDQ-002,US20160172657A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-002_US20170214013A1,MDQ-002,US20170214013A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-002_US8816644B2,MDQ-002,US8816644B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-002_US9018907B2,MDQ-002,US9018907B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-002_US20160248093A1,MDQ-002,US20160248093A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-002_US20170005482A1,MDQ-002,US20170005482A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-003_US10664562B2,MDQ-003,US10664562B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US8548761B2,MDQ-003,US8548761B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US8816644B2,MDQ-003,US8816644B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US20160226244A1,MDQ-003,US20160226244A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US20160172657A1,MDQ-003,US20160172657A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US20160294206A1,MDQ-003,US20160294206A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US20170005482A1,MDQ-003,US20170005482A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US6983212B2,MDQ-003,US6983212B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US20160150984A1,MDQ-003,US20160150984A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US20160233713A1,MDQ-003,US20160233713A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-003_US9018907B2,MDQ-003,US9018907B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-003_US9301461B2,MDQ-003,US9301461B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-003_US20160119603A1,MDQ-003,US20160119603A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-003_US20160226270A1,MDQ-003,US20160226270A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-003_US9583960B2,MDQ-003,US9583960B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-004_US20160172657A1,MDQ-004,US20160172657A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US20160248093A1,MDQ-004,US20160248093A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US9018907B2,MDQ-004,US9018907B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US20170005482A1,MDQ-004,US20170005482A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US20160171681A1,MDQ-004,US20160171681A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US10664562B2,MDQ-004,US10664562B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US6983212B2,MDQ-004,US6983212B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US20160226270A1,MDQ-004,US20160226270A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US20160162849A1,MDQ-004,US20160162849A1,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-004_US11635402B2,MDQ-004,US11635402B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-004_US9847656B2,MDQ-004,US9847656B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-004_US9583960B2,MDQ-004,US9583960B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-004_US20170205455A1,MDQ-004,US20170205455A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-004_US11089745B2,MDQ-004,US11089745B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-004_US20160235610A1,MDQ-004,US20160235610A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-005_US20160206216A1,MDQ-005,US20160206216A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20170205455A1,MDQ-005,US20170205455A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20160156069A1,MDQ-005,US20160156069A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20160202141A1,MDQ-005,US20160202141A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-005_US20160128637A1,MDQ-005,US20160128637A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US7133749B2,MDQ-005,US7133749B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20160126756A1,MDQ-005,US20160126756A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20170214016A1,MDQ-005,US20170214016A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US11674944B2,MDQ-005,US11674944B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20160196758A1,MDQ-005,US20160196758A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-005_US20160164111A1,MDQ-005,US20160164111A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-005_US20160220110A1,MDQ-005,US20160220110A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-005_US20160336761A1,MDQ-005,US20160336761A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-005_US20170152157A1,MDQ-005,US20170152157A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-005_US20160210737A1,MDQ-005,US20160210737A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-006_US20160226270A1,MDQ-006,US20160226270A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US9583960B2,MDQ-006,US9583960B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US10664562B2,MDQ-006,US10664562B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US6657443B2,MDQ-006,US6657443B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US9804113B2,MDQ-006,US9804113B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US20160172657A1,MDQ-006,US20160172657A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US20160211692A1,MDQ-006,US20160211692A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US20160149222A1,MDQ-006,US20160149222A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US20160233713A1,MDQ-006,US20160233713A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US20160190560A1,MDQ-006,US20160190560A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-006_US6904789B2,MDQ-006,US6904789B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-006_US10025284B2,MDQ-006,US10025284B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-006_US20160209323A1,MDQ-006,US20160209323A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-006_US6983212B2,MDQ-006,US6983212B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-006_US8244404B2,MDQ-006,US8244404B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-007_US20170205455A1,MDQ-007,US20170205455A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160226244A1,MDQ-007,US20160226244A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US6983212B2,MDQ-007,US6983212B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160172657A1,MDQ-007,US20160172657A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160226270A1,MDQ-007,US20160226270A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20170005482A1,MDQ-007,US20170005482A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20170214016A1,MDQ-007,US20170214016A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160233713A1,MDQ-007,US20160233713A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160336761A1,MDQ-007,US20160336761A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160150984A1,MDQ-007,US20160150984A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-007_US20160294206A1,MDQ-007,US20160294206A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-007_US20160113520A1,MDQ-007,US20160113520A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-007_US10664562B2,MDQ-007,US10664562B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-007_US8548761B2,MDQ-007,US8548761B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-007_US9301461B2,MDQ-007,US9301461B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-008_US20160226270A1,MDQ-008,US20160226270A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US20170205455A1,MDQ-008,US20170205455A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US10664562B2,MDQ-008,US10664562B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US10025284B2,MDQ-008,US10025284B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US8244404B2,MDQ-008,US8244404B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US20170005482A1,MDQ-008,US20170005482A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US10646124B2,MDQ-008,US10646124B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US20160294206A1,MDQ-008,US20160294206A1,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-008_US9847656B2,MDQ-008,US9847656B2,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-008_US7836910B2,MDQ-008,US7836910B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US8104498B2,MDQ-008,US8104498B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US8671969B2,MDQ-008,US8671969B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-008_US20160129480A1,MDQ-008,US20160129480A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-008_US20160172657A1,MDQ-008,US20160172657A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-008_US20160336761A1,MDQ-008,US20160336761A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-009_US10716269B2,MDQ-009,US10716269B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US11064664B2,MDQ-009,US11064664B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US8849461B2,MDQ-009,US8849461B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US9241451B2,MDQ-009,US9241451B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US10085393B2,MDQ-009,US10085393B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US9468162B2,MDQ-009,US9468162B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US20160162849A1,MDQ-009,US20160162849A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US12144295B1,MDQ-009,US12144295B1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US10912469B2,MDQ-009,US10912469B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US20160126756A1,MDQ-009,US20160126756A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-009_US9847656B2,MDQ-009,US9847656B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-009_US11635402B2,MDQ-009,US11635402B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-009_US10327397B2,MDQ-009,US10327397B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-009_US20160211692A1,MDQ-009,US20160211692A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-009_US10664562B2,MDQ-009,US10664562B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-010_US20160248093A1,MDQ-010,US20160248093A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US9847656B2,MDQ-010,US9847656B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US20160172657A1,MDQ-010,US20160172657A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US20160150984A1,MDQ-010,US20160150984A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US20170005482A1,MDQ-010,US20170005482A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US20160149222A1,MDQ-010,US20160149222A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US9018907B2,MDQ-010,US9018907B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US10664562B2,MDQ-010,US10664562B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US20160203968A1,MDQ-010,US20160203968A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US6983212B2,MDQ-010,US6983212B2,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-010_US10085393B2,MDQ-010,US10085393B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-010_US20160171681A1,MDQ-010,US20160171681A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-010_US8548761B2,MDQ-010,US8548761B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-010_US20160169815A1,MDQ-010,US20160169815A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-010_US20170214016A1,MDQ-010,US20170214016A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-011_US20160220122A1,MDQ-011,US20160220122A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160128637A1,MDQ-011,US20160128637A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US10912469B2,MDQ-011,US10912469B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US10485434B2,MDQ-011,US10485434B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160361016A1,MDQ-011,US20160361016A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160120477A1,MDQ-011,US20160120477A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20170150119A1,MDQ-011,US20170150119A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160206216A1,MDQ-011,US20160206216A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160113520A1,MDQ-011,US20160113520A1,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-011_US20160256117A1,MDQ-011,US20160256117A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160220104A1,MDQ-011,US20160220104A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-011_US20160129480A1,MDQ-011,US20160129480A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-011_US10646124B2,MDQ-011,US10646124B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-011_US20160178511A1,MDQ-011,US20160178511A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-011_US6657443B2,MDQ-011,US6657443B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-012_US10485434B2,MDQ-012,US10485434B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US20160220122A1,MDQ-012,US20160220122A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US20170188875A1,MDQ-012,US20170188875A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20170188955A1,MDQ-012,US20170188955A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20170188956A1,MDQ-012,US20170188956A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20170188957A1,MDQ-012,US20170188957A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20170188856A1,MDQ-012,US20170188856A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20170188958A1,MDQ-012,US20170188958A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20160256117A1,MDQ-012,US20160256117A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US20170188850A1,MDQ-012,US20170188850A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-012_US20160213332A1,MDQ-012,US20160213332A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US20160235342A1,MDQ-012,US20160235342A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US10912469B2,MDQ-012,US10912469B2,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US20160128637A1,MDQ-012,US20160128637A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-012_US20160361016A1,MDQ-012,US20160361016A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US20160220122A1,MDQ-013,US20160220122A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US20170188957A1,MDQ-013,US20170188957A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US20170188856A1,MDQ-013,US20170188856A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US20170188955A1,MDQ-013,US20170188955A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US20170188956A1,MDQ-013,US20170188956A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US20170188958A1,MDQ-013,US20170188958A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US20170188875A1,MDQ-013,US20170188875A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US20170188850A1,MDQ-013,US20170188850A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-013_US10716269B2,MDQ-013,US10716269B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US11064664B2,MDQ-013,US11064664B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US8849461B2,MDQ-013,US8849461B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US9241451B2,MDQ-013,US9241451B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US20160113520A1,MDQ-013,US20160113520A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US8548761B2,MDQ-013,US8548761B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-013_US20160164120A1,MDQ-013,US20160164120A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160131589A1,MDQ-014,US20160131589A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160184817A1,MDQ-014,US20160184817A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US10485434B2,MDQ-014,US10485434B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160256117A1,MDQ-014,US20160256117A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20170188875A1,MDQ-014,US20170188875A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-014_US20160164120A1,MDQ-014,US20160164120A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160235342A1,MDQ-014,US20160235342A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160206216A1,MDQ-014,US20160206216A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160235610A1,MDQ-014,US20160235610A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20160209323A1,MDQ-014,US20160209323A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-014_US20170188850A1,MDQ-014,US20170188850A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-014_US20170209303A1,MDQ-014,US20170209303A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-014_US20170188955A1,MDQ-014,US20170188955A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-014_US20170188957A1,MDQ-014,US20170188957A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-014_US20170188956A1,MDQ-014,US20170188956A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-015_US20160256117A1,MDQ-015,US20160256117A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US20160113520A1,MDQ-015,US20160113520A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US20160196758A1,MDQ-015,US20160196758A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US20160220122A1,MDQ-015,US20160220122A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US20160128637A1,MDQ-015,US20160128637A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US11089745B2,MDQ-015,US11089745B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US10485434B2,MDQ-015,US10485434B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US10192305B2,MDQ-015,US10192305B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US20170188856A1,MDQ-015,US20170188856A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-015_US20170188955A1,MDQ-015,US20170188955A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-015_US20170188956A1,MDQ-015,US20170188956A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-015_US20170188957A1,MDQ-015,US20170188957A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-015_US20170188958A1,MDQ-015,US20170188958A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-015_US20160126756A1,MDQ-015,US20160126756A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-015_US20160235610A1,MDQ-015,US20160235610A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-016_US20160361016A1,MDQ-016,US20160361016A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US20160220122A1,MDQ-016,US20160220122A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US20170188875A1,MDQ-016,US20170188875A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-016_US10485434B2,MDQ-016,US10485434B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US10068326B2,MDQ-016,US10068326B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US20160256117A1,MDQ-016,US20160256117A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US20160213332A1,MDQ-016,US20160213332A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US20170188856A1,MDQ-016,US20170188856A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-016_US20170188955A1,MDQ-016,US20170188955A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-016_US20170188956A1,MDQ-016,US20170188956A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-016_US20170188957A1,MDQ-016,US20170188957A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-016_US20170188958A1,MDQ-016,US20170188958A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-016_US10912469B2,MDQ-016,US10912469B2,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-016_US7844368B2,MDQ-016,US7844368B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-016_US20160196758A1,MDQ-016,US20160196758A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US20170188856A1,MDQ-017,US20170188856A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170188955A1,MDQ-017,US20170188955A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170188956A1,MDQ-017,US20170188956A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170188958A1,MDQ-017,US20170188958A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170188850A1,MDQ-017,US20170188850A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170188957A1,MDQ-017,US20170188957A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170188875A1,MDQ-017,US20170188875A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20170209303A1,MDQ-017,US20170209303A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-017_US20160128637A1,MDQ-017,US20160128637A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US20170150119A1,MDQ-017,US20170150119A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US10912469B2,MDQ-017,US10912469B2,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US7836910B2,MDQ-017,US7836910B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US8104498B2,MDQ-017,US8104498B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US8671969B2,MDQ-017,US8671969B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-017_US8244404B2,MDQ-017,US8244404B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20160128637A1,MDQ-018,US20160128637A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20160196758A1,MDQ-018,US20160196758A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US9848784B2,MDQ-018,US9848784B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US10912469B2,MDQ-018,US10912469B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20160206216A1,MDQ-018,US20160206216A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20160220122A1,MDQ-018,US20160220122A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20170188856A1,MDQ-018,US20170188856A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-018_US20170188955A1,MDQ-018,US20170188955A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-018_US20170188956A1,MDQ-018,US20170188956A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-018_US20170188957A1,MDQ-018,US20170188957A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-018_US20170188958A1,MDQ-018,US20170188958A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-018_US10485434B2,MDQ-018,US10485434B2,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20170188875A1,MDQ-018,US20170188875A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-018_US20160361016A1,MDQ-018,US20160361016A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-018_US20160120477A1,MDQ-018,US20160120477A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160220110A1,MDQ-019,US20160220110A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-019_US20160201458A1,MDQ-019,US20160201458A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160361016A1,MDQ-019,US20160361016A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US10485434B2,MDQ-019,US10485434B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160256117A1,MDQ-019,US20160256117A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160120477A1,MDQ-019,US20160120477A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160196758A1,MDQ-019,US20160196758A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160235342A1,MDQ-019,US20160235342A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160184817A1,MDQ-019,US20160184817A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160206216A1,MDQ-019,US20160206216A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160131589A1,MDQ-019,US20160131589A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-019_US20160235610A1,MDQ-019,US20160235610A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-019_US20160203968A1,MDQ-019,US20160203968A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-019_US20160209323A1,MDQ-019,US20160209323A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-019_US20160213332A1,MDQ-019,US20160213332A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-020_US20160196758A1,MDQ-020,US20160196758A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US10485434B2,MDQ-020,US10485434B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20160220122A1,MDQ-020,US20160220122A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20160166178A1,MDQ-020,US20160166178A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US6657443B2,MDQ-020,US6657443B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20160235342A1,MDQ-020,US20160235342A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20160119603A1,MDQ-020,US20160119603A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20160211692A1,MDQ-020,US20160211692A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20160128637A1,MDQ-020,US20160128637A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US9301461B2,MDQ-020,US9301461B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-020_US20170188856A1,MDQ-020,US20170188856A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-020_US20170188955A1,MDQ-020,US20170188955A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-020_US20170188956A1,MDQ-020,US20170188956A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-020_US20170188957A1,MDQ-020,US20170188957A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-020_US20170188958A1,MDQ-020,US20170188958A1,LOW_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-021_US20160128637A1,MDQ-021,US20160128637A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US20160210737A1,MDQ-021,US20160210737A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US10068326B2,MDQ-021,US10068326B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US6904789B2,MDQ-021,US6904789B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US9301461B2,MDQ-021,US9301461B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US20160129480A1,MDQ-021,US20160129480A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US7884620B2,MDQ-021,US7884620B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US20160178536A1,MDQ-021,US20160178536A1,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-021_US10311559B2,MDQ-021,US10311559B2,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-021_US10912469B2,MDQ-021,US10912469B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US7836910B2,MDQ-021,US7836910B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US8104498B2,MDQ-021,US8104498B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-021_US8671969B2,MDQ-021,US8671969B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-021_US10025284B2,MDQ-021,US10025284B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-021_US20170188875A1,MDQ-021,US20170188875A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-022_US20160169815A1,MDQ-022,US20160169815A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US10068326B2,MDQ-022,US10068326B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160245743A1,MDQ-022,US20160245743A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160178536A1,MDQ-022,US20160178536A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160139060A1,MDQ-022,US20160139060A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160203968A1,MDQ-022,US20160203968A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160220110A1,MDQ-022,US20160220110A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-022_US20160220104A1,MDQ-022,US20160220104A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US10311559B2,MDQ-022,US10311559B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160129480A1,MDQ-022,US20160129480A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160131589A1,MDQ-022,US20160131589A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-022_US20160171681A1,MDQ-022,US20160171681A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-022_US20170191931A1,MDQ-022,US20170191931A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-022_US20160210737A1,MDQ-022,US20160210737A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-022_US11635402B2,MDQ-022,US11635402B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-023_US20160129480A1,MDQ-023,US20160129480A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160178536A1,MDQ-023,US20160178536A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160171681A1,MDQ-023,US20160171681A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160139060A1,MDQ-023,US20160139060A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US10311559B2,MDQ-023,US10311559B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US10068326B2,MDQ-023,US10068326B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160113520A1,MDQ-023,US20160113520A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160210737A1,MDQ-023,US20160210737A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160220105A1,MDQ-023,US20160220105A1,MID_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-023_US6657443B2,MDQ-023,US6657443B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US11089745B2,MDQ-023,US11089745B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-023_US20160162849A1,MDQ-023,US20160162849A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-023_US20160196758A1,MDQ-023,US20160196758A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-023_US9848784B2,MDQ-023,US9848784B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-023_US20160220104A1,MDQ-023,US20160220104A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-024_US20170152157A1,MDQ-024,US20170152157A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-024_US20160245743A1,MDQ-024,US20160245743A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US10085393B2,MDQ-024,US10085393B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US20160190560A1,MDQ-024,US20160190560A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US10068326B2,MDQ-024,US10068326B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US20160146736A1,MDQ-024,US20160146736A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US20160172657A1,MDQ-024,US20160172657A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US20160178536A1,MDQ-024,US20160178536A1,MID_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-024_US10716269B2,MDQ-024,US10716269B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US11064664B2,MDQ-024,US11064664B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US8849461B2,MDQ-024,US8849461B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US9241451B2,MDQ-024,US9241451B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-024_US11674944B2,MDQ-024,US11674944B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-024_US9847656B2,MDQ-024,US9847656B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-024_US10646124B2,MDQ-024,US10646124B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-025_US20160220105A1,MDQ-025,US20160220105A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-025_US20180128602A1,MDQ-025,US20180128602A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20170150119A1,MDQ-025,US20170150119A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160220104A1,MDQ-025,US20160220104A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160119603A1,MDQ-025,US20160119603A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20170199028A1,MDQ-025,US20170199028A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160139060A1,MDQ-025,US20160139060A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160128637A1,MDQ-025,US20160128637A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160169815A1,MDQ-025,US20160169815A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160164120A1,MDQ-025,US20160164120A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160245743A1,MDQ-025,US20160245743A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-025_US20160209323A1,MDQ-025,US20160209323A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-025_US20170188856A1,MDQ-025,US20170188856A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-025_US20170188955A1,MDQ-025,US20170188955A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-025_US20170188956A1,MDQ-025,US20170188956A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-026_US20160220105A1,MDQ-026,US20160220105A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-026_US20160178536A1,MDQ-026,US20160178536A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US20160171681A1,MDQ-026,US20160171681A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US20160220110A1,MDQ-026,US20160220110A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-026_US10068326B2,MDQ-026,US10068326B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US10311559B2,MDQ-026,US10311559B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US11674944B2,MDQ-026,US11674944B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US20160344021A1,MDQ-026,US20160344021A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US20160128637A1,MDQ-026,US20160128637A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US10107738B2,MDQ-026,US10107738B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US20160169815A1,MDQ-026,US20160169815A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-026_US20160248093A1,MDQ-026,US20160248093A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US20160203968A1,MDQ-026,US20160203968A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-026_US20160206216A1,MDQ-026,US20160206216A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-026_US12144295B1,MDQ-026,US12144295B1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-027_US10311559B2,MDQ-027,US10311559B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US20170213067A1,MDQ-027,US20170213067A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US10485434B2,MDQ-027,US10485434B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US20160196758A1,MDQ-027,US20160196758A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US10192305B2,MDQ-027,US10192305B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US20160210737A1,MDQ-027,US20160210737A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US20160139060A1,MDQ-027,US20160139060A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US20160162849A1,MDQ-027,US20160162849A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US10068326B2,MDQ-027,US10068326B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US9848784B2,MDQ-027,US9848784B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-027_US20160120477A1,MDQ-027,US20160120477A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-027_US20160178536A1,MDQ-027,US20160178536A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-027_US20160171681A1,MDQ-027,US20160171681A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-027_US7844368B2,MDQ-027,US7844368B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-027_US20160164120A1,MDQ-027,US20160164120A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-028_US20160206216A1,MDQ-028,US20160206216A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160172657A1,MDQ-028,US20160172657A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160190560A1,MDQ-028,US20160190560A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20170062800A1,MDQ-028,US20170062800A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US11635402B2,MDQ-028,US11635402B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160156069A1,MDQ-028,US20160156069A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160146736A1,MDQ-028,US20160146736A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160171681A1,MDQ-028,US20160171681A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160169815A1,MDQ-028,US20160169815A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US7944220B2,MDQ-028,US7944220B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-028_US20160164111A1,MDQ-028,US20160164111A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-028_US20170214016A1,MDQ-028,US20170214016A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-028_US20160119603A1,MDQ-028,US20160119603A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-028_US20160210737A1,MDQ-028,US20160210737A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-028_US20160240883A1,MDQ-028,US20160240883A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-029_US20160220105A1,MDQ-029,US20160220105A1,HIGH_SCORE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-029_US9953408B2,MDQ-029,US9953408B2,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20160164120A1,MDQ-029,US20160164120A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US10664562B2,MDQ-029,US10664562B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20160171681A1,MDQ-029,US20160171681A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20160166178A1,MDQ-029,US20160166178A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20160190560A1,MDQ-029,US20160190560A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20170199028A1,MDQ-029,US20170199028A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20160256117A1,MDQ-029,US20160256117A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US20160235610A1,MDQ-029,US20160235610A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-029_US20160220104A1,MDQ-029,US20160220104A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-029_US9848784B2,MDQ-029,US9848784B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-029_US20170188850A1,MDQ-029,US20170188850A1,CROSS_DOMAIN_CANDIDATE,RETIRED_SCOPE_EXCLUDED,Patent excluded during scientific independent scope audit (non-in-scope technical domain).
+MDQ-029_US20160196758A1,MDQ-029,US20160196758A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-029_US20160119603A1,MDQ-029,US20160119603A1,LOW_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US9804113B2,MDQ-030,US9804113B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160129480A1,MDQ-030,US20160129480A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US11635402B2,MDQ-030,US11635402B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160139060A1,MDQ-030,US20160139060A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160119603A1,MDQ-030,US20160119603A1,HIGH_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US10192305B2,MDQ-030,US10192305B2,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160128637A1,MDQ-030,US20160128637A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160206216A1,MDQ-030,US20160206216A1,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160220104A1,MDQ-030,US20160220104A1,MID_SCORE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US6831468B2,MDQ-030,US6831468B2,CROSS_DOMAIN_CANDIDATE,ACTIVE_RETAINED,Candidate retained in active multi-domain labeling pool.
+MDQ-030_US20160178536A1,MDQ-030,US20160178536A1,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-030_US10068326B2,MDQ-030,US10068326B2,LOW_SCORE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-030_US20160147941A1,MDQ-030,US20160147941A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-030_US20160113520A1,MDQ-030,US20160113520A1,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.
+MDQ-030_US10085393B2,MDQ-030,US10085393B2,CROSS_DOMAIN_CANDIDATE,RETIRED_RESAMPLED_OUT,Excluded during stratified re-sampling or negative control realignment; zero human data loss.

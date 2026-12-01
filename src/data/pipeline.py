@@ -265,15 +265,21 @@ class PatentPipeline:
         else:
             assignee = None
 
-        # 8. Source Family ID extraction (PAT-0450-D01)
-        fam_m = re.search(r'<section\s+itemprop=["\']family["\'][^>]*>.*?<h2>ID=(\d+)</h2>', html_content, re.I | re.S)
-        if not fam_m:
-            fam_m = re.search(r'<h2>ID=(\d+)</h2>', html_content)
-        source_family_id = fam_m.group(1).strip() if fam_m else None
+        # 8. Source Family ID extraction (PAT-0450-D01, hardened in PAT-0450-D02)
+        # Strictly require <section ... itemprop="family" ...> containing <h2>ID=(\d+)</h2>
+        # Never match loose <h2>ID=...</h2> outside of genuine family metadata sections.
+        fam_section_m = re.search(r'<section[^>]*itemprop=["\']family["\'][^>]*>(.*?)</section>', html_content, re.I | re.S)
+        if fam_section_m:
+            fam_id_m = re.search(r'<h2>ID=(\d+)</h2>', fam_section_m.group(1), re.I)
+            source_family_id = fam_id_m.group(1).strip() if fam_id_m else None
+        else:
+            source_family_id = None
 
-        # 9. Multi-Patent Family & Evaluation Group Mapping (PAT-0450-D01)
+        # 9. Multi-Patent Family & Evaluation Group Mapping (PAT-0450-D01, clarified in PAT-0450-D02)
         # Only genuinely verified continuation / priority families are assigned multi-patent family IDs.
-        # Independent patents receive distinct SINGLETON_{pub} groups to prevent evaluation leakage.
+        # Independent patents receive distinct SINGLETON_{pub} evaluation groups to isolate them
+        # during cross-validation and prevent evaluation leakage. Note: SINGLETON_{pub} reflects
+        # in-corpus evaluation partitioning, not legal proof that the patent lacks global family members.
         VERIFIED_CORPUS_FAMILIES = {
             "US7836910B2": "FAM_US_DRESSELHAUS_SOIL_01",
             "US8104498B2": "FAM_US_DRESSELHAUS_SOIL_01",

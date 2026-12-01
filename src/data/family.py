@@ -1,8 +1,16 @@
-"""Patent Family, Classification, and Duplicate Resolution Module (PAT-0206, PAT-0207, PAT-0450-D01).
+"""Patent Family, Classification, and Duplicate Resolution Module (PAT-0206, PAT-0207, PAT-0450-D01, PAT-0450-D02).
 
 Manages genuine patent continuation relationships, priority lineages, family groupings,
 and duplicate detection based strictly on documented source evidence to prevent
 data leakage in downstream ML tasks.
+
+Scientific Epistemological Note on Singletons vs Families:
+- `SINGLETON_{pub}` identifies an in-corpus evaluation partition used for group-aware cross-validation
+  and evaluation to ensure that all chunks of a patent remain together. It does NOT represent legal proof
+  that the patent lacks worldwide family members or global priority relations.
+- Multi-patent evaluation groups (e.g. `FAM_US_DRESSELHAUS_SOIL_01`) represent strictly verified
+  continuation/CIP lineages present in the local corpus where shared claims or disclosures could cause
+  information leakage across train/validation splits.
 """
 
 from typing import Any
@@ -16,17 +24,18 @@ VERIFIED_PILOT_FAMILIES = {
         "description": "Soil moisture sensor and controller (Capacitance probe and valve interrupter)",
         "google_patents_family_id": "36615521",
         "assignee": "Rain Bird Corp",
+        "inventors": ["Daniel D. Dresselhaus", "Kevin G. O'Brien"],
         "members": ["US7836910B2", "US8104498B2", "US8671969B2"],
         "lineage_notes": (
-            "US8671969B2 (App 13/336,709) is an explicit continuation of US Pat. No. 8,104,498, "
-            "which is a continuation of US Pat. No. 7,836,910 (App 11/097,061, Dresselhaus et al.). "
+            "US8671969B2 (App 13/336,709) is an explicit continuation of US Pat. No. 8,104,498 (App 12/910,720), "
+            "which is a continuation of US Pat. No. 7,836,910 (App 11/097,061, Dresselhaus and O'Brien). "
             "All originate from common parent application Ser. No. 11/027,355 and share Google Patents family ID 36615521."
         ),
         "relationships": [
-            ("US8104498B2", "US7836910B2", "continuation_of", "US8104498B2 (App 11/097,061) is a continuation of US7836910B2"),
-            ("US7836910B2", "US8104498B2", "has_continuation", "US8104498B2 (App 11/097,061) is a continuation of US7836910B2"),
-            ("US8671969B2", "US8104498B2", "continuation_of", "US8671969B2 (App 13/336,709) is a continuation of US8104498B2"),
-            ("US8104498B2", "US8671969B2", "has_continuation", "US8671969B2 (App 13/336,709) is a continuation of US8104498B2"),
+            ("US8104498B2", "US7836910B2", "continuation_of", "US8104498B2 (App 12/910,720) is a continuation of US7836910B2 (App 11/097,061)"),
+            ("US7836910B2", "US8104498B2", "has_continuation", "US8104498B2 (App 12/910,720) is a continuation of US7836910B2 (App 11/097,061)"),
+            ("US8671969B2", "US8104498B2", "continuation_of", "US8671969B2 (App 13/336,709) is a continuation of US8104498B2 (App 12/910,720)"),
+            ("US8104498B2", "US8671969B2", "has_continuation", "US8671969B2 (App 13/336,709) is a continuation of US8104498B2 (App 12/910,720)"),
             ("US8671969B2", "US7836910B2", "family_member", "Shared parent application Ser. No. 11/027,355 and Google Patents family ID 36615521"),
             ("US7836910B2", "US8671969B2", "family_member", "Shared parent application Ser. No. 11/027,355 and Google Patents family ID 36615521"),
         ],
@@ -36,6 +45,7 @@ VERIFIED_PILOT_FAMILIES = {
         "description": "Methods and systems for irrigation control (Wireless monitoring nodes & server)",
         "google_patents_family_id": "41495413",
         "assignee": "Rain Bird Corp",
+        "inventors": ["Bulut F. Ersavas", "Semih Pekol", "Atakan Bodur"],
         "members": ["US8849461B2", "US9241451B2", "US10716269B2", "US11064664B2"],
         "lineage_notes": (
             "Direct continuous continuation lineage of Ersavas, Pekol & Bodur (Rain Bird Corp) "
@@ -63,6 +73,7 @@ VERIFIED_PILOT_FAMILIES = {
         "description": "Acclima TDR and impedance soil moisture and conductivity sensors",
         "google_patents_family_id": "25483224_31999113",
         "assignee": "Technical Development Consultants Inc",
+        "inventors": ["Richard R. Anderson"],
         "members": ["US6657443B2", "US6831468B2"],
         "lineage_notes": (
             "US6831468B2 (App 10/659,645) is an explicit Continuation-In-Part of US Pat. No. 6,657,443 "

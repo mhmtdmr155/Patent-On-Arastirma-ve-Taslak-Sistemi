@@ -432,6 +432,10 @@ def test_search_matching_query_returns_attributed_results() -> None:
     at.text_area[3].input("Kontrol")
     at.button[0].click().run()
 
+    # Bilimsel kıyaslama için BASELINE_V1 seçildiğinde de 5 doğrulanmış kaynak sonuç döndürülür
+    corpus_select = [sb for sb in at.selectbox if "Korpus Sürümü" in sb.label][0]
+    corpus_select.select("BASELINE_V1").run()
+
     # 2. text_input arama sorgusu girişidir
     search_input = [ti for ti in at.text_input if "Arama Sorgusu" in ti.label][0]
     search_input.input("soil moisture sensor")
@@ -450,7 +454,7 @@ def test_search_matching_query_returns_attributed_results() -> None:
 
 def test_search_non_matching_query_shows_info_message() -> None:
     """Korpusta eşleşmeyen bir sorgu verildiğinde sonuç boş kalır ve bilgi mesajı gösterilir."""
-    at = AppTest.from_file(APP_PATH)
+    at = AppTest.from_file(APP_PATH, default_timeout=15.0)
     at.run()
 
     at.text_input[0].input("Sulama Sistemi")
@@ -461,10 +465,10 @@ def test_search_non_matching_query_shows_info_message() -> None:
     at.button[0].click().run()
 
     search_input = [ti for ti in at.text_input if "Arama Sorgusu" in ti.label][0]
-    search_input.input("quantum blockchain cryptocurrency")
+    search_input.input("zzz_nonexistent_token_99999_xyz")
 
     search_btn = [b for b in at.button if "Patent Ara" in b.label][0]
-    search_btn.click().run()
+    search_btn.click().run(timeout=15.0)
 
     results = at.session_state["search_results"]
     assert len(results) == 0

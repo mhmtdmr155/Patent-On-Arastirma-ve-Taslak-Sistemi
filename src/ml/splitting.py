@@ -1,8 +1,18 @@
 """
-Cross-Validation Splitting and Data Leakage Prevention Module (PAT-0405 & PAT-0406).
-Implements family-aware and query-aware GroupKFold splitting and strict leakage checks.
+Cross-Validation Splitting and Data Leakage Prevention Module (PAT-0405 / PAT-0700-D01).
+
+Implements all 3 experimental protocols cleanly:
+A) query_aware_kfold_split: Zero query_id overlap between train and test.
+B) family_aware_kfold_split: Zero evaluation_group_id (families & suspected clusters) overlap.
+C) joint_query_family_split: Simultaneous zero query AND zero family/cluster overlap via
+   bipartite connected-component GroupKFold when disconnected, or transparent strict 2D disjoint
+   holdout (dropping cross-boundary edges) when a dense pool forms < n_splits connected components.
+
+Also provides holdout isolation for model/hyperparameter selection vs locked final test queries.
 """
 
+from collections import defaultdict
+import random
 from typing import Any, Generator
 import numpy as np
 from sklearn.model_selection import GroupKFold
@@ -14,8 +24,8 @@ def family_aware_kfold_split(
     n_splits: int = 3,
 ) -> Generator[tuple[list[int], list[int]], None, None]:
     """
-    Generate train/test index splits grouped strictly by evaluation_group_id.
-    Ensures that members of the same patent family NEVER appear in both train and test.
+    Protocol B: Generate train/test index splits grouped strictly by evaluation_group_id.
+    Ensures members of the same patent family or suspected duplicate cluster NEVER cross splits.
     """
     groups = [r["evaluation_group_id"] for r in records]
     unique_groups = len(set(groups))
@@ -29,7 +39,6 @@ def family_aware_kfold_split(
     dummy_X = np.zeros(len(records))
 
     for train_idx, test_idx in gkf.split(dummy_X, groups=groups):
-        # Strict programmatic verification of zero group leakage
         train_groups = {groups[i] for i in train_idx}
         test_groups = {groups[i] for i in test_idx}
         leakage = train_groups.intersection(test_groups)
@@ -44,7 +53,7 @@ def query_aware_kfold_split(
     n_splits: int = 4,
 ) -> Generator[tuple[list[int], list[int]], None, None]:
     """
-    Generate train/test index splits grouped strictly by query_id.
+    Protocol A: Generate train/test index splits grouped strictly by query_id.
     Evaluates model generalization to previously unseen technical search queries.
     """
     groups = [r["query_id"] for r in records]
@@ -59,7 +68,6 @@ def query_aware_kfold_split(
     dummy_X = np.zeros(len(records))
 
     for train_idx, test_idx in gkf.split(dummy_X, groups=groups):
-        # Strict programmatic verification of zero query leakage
         train_queries = {groups[i] for i in train_idx}
         test_queries = {groups[i] for i in test_idx}
         leakage = train_queries.intersection(test_queries)
@@ -67,6 +75,170 @@ def query_aware_kfold_split(
             raise RuntimeError(f"Query leakage detected between train and test: {leakage}")
 
         yield list(train_idx), list(test_idx)
+
+
+def _compute_bipartite_components(records: list[dict[str, Any]]) -> list[int]:
+    """Assigns each record index an integer bipartite connected component ID over (query_id, evaluation_group_id)."""
+    parent = list(range(len(records)))
+
+    def _find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def _union(a: int, b: int) -> None:
+        ra, rb = _find(a), _find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    by_query: dict[str, list[int]] = defaultdict(list)
+    by_family: dict[str, list[int]] = defaultdict(list)
+    for idx, r in enumerate(records):
+        by_query[str(r["query_id"])].append(idx)
+        by_family[str(r["evaluation_group_id"])].append(idx)
+
+    for idxs in by_query.values():
+        for i in idxs[1:]:
+            _union(idxs[0], i)
+    for idxs in by_family.values():
+        for i in idxs[1:]:
+            _union(idxs[0], i)
+
+    roots = [_find(i) for i in range(len(records))]
+    comp_map = {root: cid for cid, root in enumerate(sorted(set(roots)))}
+    return [comp_map[r] for r in roots]
+
+
+def joint_query_family_split(
+    records: list[dict[str, Any]],
+    test_query_ratio: float = 0.25,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """
+    Protocol C: Attempts simultaneous zero query_id AND zero evaluation_group_id leakage.
+    - If >= 2 bipartite connected components exist, partitions connected components cleanly
+      without dropping any rows.
+    - Otherwise (when candidate pools share cross-query control/corpus patents into 1 giant
+      component), constructs a strict disjoint 2D holdout (train_queries x train_groups vs
+      test_queries x test_groups) by dropping cross-boundary pairs and transparently reporting
+      exact boundary losses.
+    """
+    if len(records) < 2:
+        raise ValueError("Need at least 2 records for joint query+family splitting.")
+
+    comp_ids = _compute_bipartite_components(records)
+    num_comps = len(set(comp_ids))
+
+    if num_comps >= 2:
+        comp_sizes: dict[int, list[int]] = defaultdict(list)
+        for i, cid in enumerate(comp_ids):
+            comp_sizes[cid].append(i)
+        ordered_comps = sorted(comp_sizes.keys(), key=lambda c: len(comp_sizes[c]))
+        test_idx: list[int] = []
+        train_idx: list[int] = []
+        target_test = max(1, int(round(len(records) * test_query_ratio)))
+        for cid in ordered_comps:
+            if len(test_idx) < target_test:
+                test_idx.extend(comp_sizes[cid])
+            else:
+                train_idx.extend(comp_sizes[cid])
+        if not train_idx or not test_idx:
+            # Ensure non-empty split
+            last_c = ordered_comps[-1]
+            train_idx = [i for cid in ordered_comps[:-1] for i in comp_sizes[cid]]
+            test_idx = list(comp_sizes[last_c])
+        protocol = "BIPARTITE_CONNECTED_COMPONENTS"
+        dropped_idx: list[int] = []
+        note = f"Clean {num_comps}-component bipartite split with 0 dropped pairs."
+    else:
+        rng = random.Random(seed)
+        all_queries = sorted({str(r["query_id"]) for r in records})
+        if len(all_queries) < 2:
+            raise ValueError("Need at least 2 distinct queries for joint 2D holdout.")
+        q_shuffled = list(all_queries)
+        rng.shuffle(q_shuffled)
+        n_test_q = max(1, int(round(len(all_queries) * test_query_ratio)))
+        n_test_q = min(n_test_q, len(all_queries) - 1)
+        test_queries = set(q_shuffled[:n_test_q])
+        train_queries = set(q_shuffled[n_test_q:])
+
+        all_groups = sorted({str(r["evaluation_group_id"]) for r in records})
+        g_shuffled = list(all_groups)
+        rng.shuffle(g_shuffled)
+        # Assign each evaluation_group exclusively to train_groups or test_groups based on majority query side
+        q_side_counts: dict[str, tuple[int, int]] = {}
+        for g in g_shuffled:
+            tr_c = sum(1 for r in records if str(r["evaluation_group_id"]) == g and str(r["query_id"]) in train_queries)
+            te_c = sum(1 for r in records if str(r["evaluation_group_id"]) == g and str(r["query_id"]) in test_queries)
+            q_side_counts[g] = (tr_c, te_c)
+
+        test_groups = {g for g in g_shuffled if q_side_counts[g][1] > q_side_counts[g][0]}
+        train_groups = {g for g in g_shuffled if g not in test_groups}
+        # Guarantee at least one group on test side if majority tie fell all to train
+        if not test_groups:
+            most_test_g = max(g_shuffled, key=lambda g: q_side_counts[g][1])
+            test_groups.add(most_test_g)
+            train_groups.discard(most_test_g)
+
+        train_idx = []
+        test_idx = []
+        dropped_idx = []
+        for idx, r in enumerate(records):
+            q = str(r["query_id"])
+            g = str(r["evaluation_group_id"])
+            if q in train_queries and g in train_groups:
+                train_idx.append(idx)
+            elif q in test_queries and g in test_groups:
+                test_idx.append(idx)
+            else:
+                dropped_idx.append(idx)
+
+        protocol = "DISJOINT_2D_HOLDOUT_WITH_BOUNDARY_EXCLUSION"
+        note = (
+            f"Single dense bipartite component ({num_comps}) prevented full-retention 2D CV; "
+            f"enforced strict disjoint 2D holdout by excluding {len(dropped_idx)} cross-boundary pairs "
+            "(fallback to separate Protocol A & Protocol B K-Fold CV when full retention is required)."
+        )
+
+    # Strict programmatic leakage assertions
+    tr_q = {records[i]["query_id"] for i in train_idx}
+    te_q = {records[i]["query_id"] for i in test_idx}
+    tr_g = {records[i]["evaluation_group_id"] for i in train_idx}
+    te_g = {records[i]["evaluation_group_id"] for i in test_idx}
+    assert tr_q.isdisjoint(te_q), f"2D split query leakage: {tr_q & te_q}"
+    assert tr_g.isdisjoint(te_g), f"2D split family leakage: {tr_g & te_g}"
+
+    return {
+        "protocol": protocol,
+        "bipartite_components_count": num_comps,
+        "train_indices": train_idx,
+        "test_indices": test_idx,
+        "dropped_cross_boundary_indices": dropped_idx,
+        "boundary_note": note,
+    }
+
+
+def partition_dev_and_locked_test_queries(
+    records: list[dict[str, Any]],
+    locked_test_query_ids: set[str],
+) -> dict[str, Any]:
+    """
+    Guarantees independent final test queries are completely excluded from development,
+    hyperparameter tuning, and model selection folds.
+    """
+    locked = {q.strip() for q in locked_test_query_ids}
+    dev_idx = [i for i, r in enumerate(records) if str(r["query_id"]).strip() not in locked]
+    test_idx = [i for i, r in enumerate(records) if str(r["query_id"]).strip() in locked]
+    dev_queries = {records[i]["query_id"] for i in dev_idx}
+    test_queries = {records[i]["query_id"] for i in test_idx}
+    assert dev_queries.isdisjoint(test_queries)
+    return {
+        "dev_indices": dev_idx,
+        "locked_test_indices": test_idx,
+        "dev_queries_count": len(dev_queries),
+        "locked_test_queries_count": len(test_queries),
+    }
 
 
 def fit_transform_tfidf_no_leakage(
@@ -82,4 +254,3 @@ def fit_transform_tfidf_no_leakage(
     X_train = vectorizer.fit_transform(train_texts).toarray()
     X_test = vectorizer.transform(test_texts).toarray()
     return X_train, X_test, vectorizer
-

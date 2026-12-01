@@ -49,18 +49,23 @@ TARGET_34_PATENTS = [
     "US11089745B2",
 ]
 
-print(f"Targeting {len(TARGET_34_PATENTS)} patents. Unique count: {len(set(TARGET_34_PATENTS))}")
+def main():
+    print(f"Targeting {len(TARGET_34_PATENTS)} patents. Unique count: {len(set(TARGET_34_PATENTS))}")
 
-pipeline = PatentPipeline(base_dir=ROOT_DIR)
-# Temporarily increase download limit for pipeline run
-from src.data import pipeline as pipeline_module
-pipeline_module.MAX_TOTAL_DOWNLOAD_BYTES = 50 * 1024 * 1024
-pipeline_module.POLITE_DELAY_SECONDS = 0.5
+    pipeline = PatentPipeline(base_dir=ROOT_DIR)
+    # Temporarily increase download limit for pipeline run
+    from src.data import pipeline as pipeline_module
+    pipeline_module.MAX_TOTAL_DOWNLOAD_BYTES = 50 * 1024 * 1024
+    pipeline_module.POLITE_DELAY_SECONDS = 0.5
 
-records, chunks, manifest = pipeline.run_pipeline(patent_list=TARGET_34_PATENTS)
+    records, chunks, manifest = pipeline.run_pipeline(patent_list=TARGET_34_PATENTS)
 
-print(f"Pipeline finished successfully!")
-print(f"Total records parsed: {len(records)}")
-print(f"Total chunks generated: {len(chunks)}")
-print(f"Status summary: {manifest['status_summary']}")
+    print(f"Pipeline finished successfully!")
+    print(f"Total records parsed: {len(records)}")
+    print(f"Total chunks generated: {len(chunks)}")
+    print(f"Status summary: {manifest['status_summary']}")
+
+
+if __name__ == "__main__":
+    main()
 

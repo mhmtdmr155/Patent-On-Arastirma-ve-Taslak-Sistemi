@@ -8,6 +8,7 @@ Safely retains historical annotations even if a patent or query is retired from 
 Uses atomic file replacement (.tmp + os.fsync + os.replace) for guaranteed crash resilience.
 """
 
+import argparse
 import csv
 import json
 import os
@@ -357,8 +358,19 @@ def generate_queue(
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Generate candidate human relevance labeling queue.")
+    parser.add_argument("--queries-path", type=Path, default=None, help="Path to queries CSV")
+    parser.add_argument("--patents-path", type=Path, default=None, help="Path to patents JSONL")
+    parser.add_argument("--output-path", type=Path, default=None, help="Path to output queue CSV")
+    parser.add_argument("--allow-query-change", action="store_true", help="Preserve labels if query text changed")
+    args = parser.parse_args()
     try:
-        count = generate_queue()
+        count = generate_queue(
+            queries_path=args.queries_path,
+            patents_path=args.patents_path,
+            queue_path=args.output_path,
+            abort_on_query_change=not args.allow_query_change,
+        )
         print(f"Done. Candidate pairs count: {count}")
     except Exception as exc:
         print(f"Error during queue generation: {exc}", file=sys.stderr)

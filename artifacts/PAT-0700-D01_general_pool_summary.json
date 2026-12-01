@@ -1,0 +1,118 @@
+{
+  "task_code": "PAT-0700-D01",
+  "corpus_version": "GENERAL_V3",
+  "query_version": "GMQ_V1.0",
+  "random_seed": 20261201,
+  "total_queries": 20,
+  "total_candidate_pairs": 220,
+  "unique_pair_ids": 220,
+  "unique_publications_sampled": 177,
+  "unique_evaluation_groups_sampled": 173,
+  "human_labels_count": 0,
+  "pilot_session_01_count": 28,
+  "domain_query_counts": {
+    "DOMAIN_01": 3,
+    "DOMAIN_02": 3,
+    "DOMAIN_03": 3,
+    "DOMAIN_04": 3,
+    "DOMAIN_05": 3,
+    "DOMAIN_06": 3,
+    "DOMAIN_07": 2
+  },
+  "domain_pair_counts": {
+    "DOMAIN_01": 33,
+    "DOMAIN_02": 33,
+    "DOMAIN_03": 33,
+    "DOMAIN_04": 33,
+    "DOMAIN_05": 33,
+    "DOMAIN_06": 33,
+    "DOMAIN_07": 22
+  },
+  "strata_counts": {
+    "HARD_NEGATIVE_CONTROL": 40,
+    "HIGH_BM25": 60,
+    "MID_LOW_BM25": 80,
+    "ZERO_BM25_CONTROL": 40
+  },
+  "query_creation_source_counts": {
+    "EXISTING_V1_QUERY:Q07": 1,
+    "EXISTING_V1_QUERY:Q08": 1,
+    "EXISTING_V1_QUERY:Q16": 1,
+    "EXISTING_V2_DRAFT:MDQ-002": 1,
+    "EXISTING_V2_DRAFT:MDQ-003": 1,
+    "EXISTING_V2_DRAFT:MDQ-005": 1,
+    "EXISTING_V2_DRAFT:MDQ-011": 1,
+    "EXISTING_V2_DRAFT:MDQ-012": 1,
+    "EXISTING_V2_DRAFT:MDQ-014": 1,
+    "EXISTING_V2_DRAFT:MDQ-021": 1,
+    "EXISTING_V2_DRAFT:MDQ-022": 1,
+    "EXISTING_V2_DRAFT:MDQ-029": 1,
+    "LLM_ASSISTED_DRAFT": 8
+  },
+  "family_audit_across_corpus": {
+    "total_publications": 609,
+    "verified_family_publications_count": 49,
+    "verified_multi_patent_families_count": 3,
+    "verified_multi_patent_families": {
+      "FAM_US_IRR_WIRELESS_01": [
+        "US10716269B2",
+        "US11064664B2",
+        "US8849461B2",
+        "US9241451B2"
+      ],
+      "FAM_US_ACCLIMA_TDR_01": [
+        "US6657443B2",
+        "US6831468B2"
+      ],
+      "FAM_US_DRESSELHAUS_SOIL_01": [
+        "US7836910B2",
+        "US8104498B2",
+        "US8671969B2"
+      ]
+    },
+    "suspected_unverified_clusters_count": 4,
+    "suspected_unverified_cluster_publications_count": 8,
+    "suspected_unverified_clusters": [
+      {
+        "cluster_id": "SUSPECTED_CLUSTER_UNVERIFIED_01",
+        "reason": "shared_abstract_prefix+shared_exact_title",
+        "publications": [
+          "US20160119755A1",
+          "US20160119761A1"
+        ]
+      },
+      {
+        "cluster_id": "SUSPECTED_CLUSTER_UNVERIFIED_02",
+        "reason": "shared_exact_title",
+        "publications": [
+          "US20160159781A1",
+          "US20160159819A1"
+        ]
+      },
+      {
+        "cluster_id": "SUSPECTED_CLUSTER_UNVERIFIED_03",
+        "reason": "shared_exact_title",
+        "publications": [
+          "US20160159939A1",
+          "US20160159958A1"
+        ]
+      },
+      {
+        "cluster_id": "SUSPECTED_CLUSTER_UNVERIFIED_04",
+        "reason": "shared_abstract_prefix",
+        "publications": [
+          "US20170200007A1",
+          "US20170200008A1"
+        ]
+      }
+    ],
+    "unknown_singleton_publications_count": 552,
+    "distinct_evaluation_groups_count": 599
+  },
+  "recall_scope_warning": "Recall@K computed on this sampled 220-pair pool evaluates relative ranking inside the frozen candidate universe and MUST NOT be presented as true recall across the full patent universe.",
+  "files": {
+    "queries_csv": "data/annotations/general_multidomain_queries.csv",
+    "safe_manifest_csv": "artifacts/PAT-0700-D01_general_pool_manifest.csv",
+    "safe_manifest_sha256": "802e8a4cc9495bc99f73eb6819adc3b3199fab6d0fbae927c4cb667e3aaa2b55"
+  }
+}

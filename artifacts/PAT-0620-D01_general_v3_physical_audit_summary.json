@@ -1,0 +1,143 @@
+{
+  "task_code": "PAT-0620-D01",
+  "total_v3_records": 500,
+  "verified_passed_count": 500,
+  "quarantined_count": 0,
+  "quarantined_records": [],
+  "unique_publication_numbers": 500,
+  "unique_normalized_application_numbers": 500,
+  "v1_v2_normalized_overlap_count": 0,
+  "raw_hash_verified_count": 500,
+  "raw_identity_match_count": 500,
+  "claims_verified_count": 500,
+  "description_verified_count": 500,
+  "chunks_verified_patents_count": 500,
+  "verified_matching_chunks_count": 32068,
+  "orphan_chunk_publications": [],
+  "catalog_identity_match_count": 500,
+  "catalog_feather_vs_raw_title_diffs_count": 14,
+  "catalog_feather_vs_raw_title_diff_note": "Observed 14 title differences between HUPD metadata feather and raw JSON specifications; root cause unconfirmed without official USPTO prosecution evidence (not asserted as USPTO amendments).",
+  "catalog_feather_vs_raw_title_diffs": [
+    {
+      "publication_number": "US20160173482A1",
+      "feather_catalog_title": "METHOD AND SYSTEM FOR CU LOGGING IN DOCKING PLATFORM",
+      "raw_and_processed_title": "CU LOGIN METHOD AND SYSTEM"
+    },
+    {
+      "publication_number": "US20160143061A1",
+      "feather_catalog_title": "EFFICIENT TRANSMISSION OF A RESPONSE SIGNAL FOR A RANDOM ACCESS PREAMBLE TRANSMITTED FROM LEGACY OR EXTENSION CARRIER CAPABLE DEVICES",
+      "raw_and_processed_title": "RADIO COMMUNICATION APPARATUS AND RADIO COMMUNICATION METHOD"
+    },
+    {
+      "publication_number": "US20170208755A1",
+      "feather_catalog_title": "FLOW CONTROL CENTER FOR SENSING THE PRESSURE BY A BAROMETRIC SENSOR AND TO EMIT THE SENSED PRESSURE SIGNAL",
+      "raw_and_processed_title": "FLOW CONTROL CENTER"
+    },
+    {
+      "publication_number": "US20160222388A1",
+      "feather_catalog_title": "INHIBITION OF FERROCHELATASE AS AN ANTIANGIOGENIC THERAPY",
+      "raw_and_processed_title": "CHEMICAL INHIBITION OF FERROCHELATASE AS AN ANTIANGIOGENIC THERAPY"
+    },
+    {
+      "publication_number": "US20170199737A1",
+      "feather_catalog_title": "EFFICIENT DETECTION OF ARCHITECTURE RELATED ISSUES DURING THE PORTING PROCESS",
+      "raw_and_processed_title": "EFFICIENT DETECTION OF ARCHITECTURE RELATED BUGS DURING THE PORTING PROCESS"
+    },
+    {
+      "publication_number": "US20160152600A1",
+      "feather_catalog_title": "SYNTHESIS OF (2S,5R)-5-ETHYNYL-1-{N-(4-METHYL-1-(4-CARBOXY-PYRIDIN-2-YL)PIPERIDIN-4-YL)GLYCYL}PYRROLIDINE-2-CARBONITRILE",
+      "raw_and_processed_title": "SYNTHESIS OF (2S,5R)-5-ETHYNYL-1-PYRROLIDINE-2-CARBONITRILE"
+    },
+    {
+      "publication_number": "US20160139885A1",
+      "feather_catalog_title": "SCALING A CLOUD INFRASTRUCTURE",
+      "raw_and_processed_title": "SYSTEMS AND METHODS FOR SCALING A CLOUD INFRASTRUCTURE"
+    },
+    {
+      "publication_number": "US20170161116A1",
+      "feather_catalog_title": "METHOD FOR EXECUTING A COMPREHENSIVE REAL-TIME COMPUTER APPLICATION BY EXCHANGING TIME-TRIGGERED MESSAGES AMONG REAL-TIME SOFTWARE COMPONENTS",
+      "raw_and_processed_title": "Method for Realising and for Executing a Comprehensive Real-Time Computer Application"
+    },
+    {
+      "publication_number": "US20160177390A1",
+      "feather_catalog_title": "GENETIC AND IMAGE BIOMARKERS ASSOCIATED WITH DECLINE IN COGNITIVE MEASURES AND BRAIN GLUCOSE METABOLISM IN POPULATIONS WITH ALZHEIMER'S DISEASE OR THOSE SUSCEPTIBLE TO DEVELOPING ALZHEIMER'S DISEASE",
+      "raw_and_processed_title": "GENETIC AND IMAGE BIOMARKETS ASSOCIATED WITH DECLINE IN COGNITIVE MEASURES AND BRAIN GLUCOSE METABOLISM IN POPULATIONS WITH ALZHEIMER'S DISEASE OR THOSE SUSCEPTIBLE TO DEVELOPING ALZHEIMER'S DISEASE"
+    },
+    {
+      "publication_number": "US20160159945A1",
+      "feather_catalog_title": "A PROCESS FOR PREPARING HALOGENATED POLYMER HAVING REDUCED RESIDUAL ACIDITY AND YELLOWNESS INDEX OF 3.5 AND BELOW",
+      "raw_and_processed_title": "A Process For Reduction Of Residual Acidity Of Halogenated Polymer"
+    },
+    {
+      "publication_number": "US20160151770A1",
+      "feather_catalog_title": "OXIDATIVE ESTERIFICATION CATALYST",
+      "raw_and_processed_title": "PREPARATION OF METHYL METHACRYLATE VIA AN OXIDATIVE ESTERIFICATION PROCESS"
+    },
+    {
+      "publication_number": "US20160130672A1",
+      "feather_catalog_title": "COMPOSITIONS TO DETECT SEASONAL H1 INFLUENZA A VIRUS NUCLEIC ACIDS",
+      "raw_and_processed_title": "COMPOSITIONS AND ASSAYS TO DETECT SWINE H1N1 INFLUENZA A VIRUS, SEASONAL H1 INFLUENZA A VIRUS AND SEASONAL H3 INFLUENZA A VIRUS NUCLEIC ACIDS"
+    },
+    {
+      "publication_number": "US20160132320A1",
+      "feather_catalog_title": "DEPLOYING APPLICATION UPDATES BASED ON DEPLOYMENT PLAN",
+      "raw_and_processed_title": "Deploying Updates to an Application During Periods of Off-Peak Demand"
+    },
+    {
+      "publication_number": "US20160202960A1",
+      "feather_catalog_title": "METHOD AND SYSTEM FOR AUTOMATED, STATIC INSTRUMENTATION FOR APPLICATIONS DESIGNED FOR EXECUTION IN ENVIRONMENTS WITH RESTRICTED RESOURCES",
+      "raw_and_processed_title": "Method And System For Automated, Static Instrumentation For Applications Designed For Execution In Environments With Restricted Resources, Like Mobile Devices Or TV Set Top Boxes"
+    }
+  ],
+  "audited_files": {
+    "v3_patents_path": "data/staging/general_v3/general_v3_patents.jsonl",
+    "v3_patents_sha256": "94174302ecdb335bb5c3c9817ad16ff1232782f14881f09f10c1f5a3ac72e82b",
+    "v3_chunks_path": "data/staging/general_v3/general_v3_chunks.jsonl",
+    "v3_chunks_sha256": "c34cc861093b21f40b04fda5243a21b4ab5eacc4155a69590386d879d473b08d",
+    "combined_patents_path": "data/staging/general_v3/general_v3_combined_patents.jsonl",
+    "combined_patents_sha256": "e9320138d6814d4d98cae03b6579272dee10edec8fa9dd1e066d678157c92d83",
+    "combined_chunks_path": "data/staging/general_v3/general_v3_combined_chunks.jsonl",
+    "combined_chunks_sha256": "7a220987c401e28f731e3ccbea0ccd26099ac00a19e7ce2c1b098332e05a1bb0",
+    "v1_patents_sha256": "e0a8c15ef271d729fb0034ac5a78622ef0c6f2586af5f7ee07093757d9cfcb83",
+    "v1_chunks_sha256": "0ec04cd24991fa7f8106ecb37e3f1948479ac3e5855004b0fac9a6dc3c774747",
+    "v2_patents_sha256": "d0cda90fba74f92bb86b9c13bdcdb8098ecca3697d129011cec85467be67b318",
+    "v2_chunks_sha256": "08767bb9054dc7d762057a8e817e40da65018f8dec2ac12f7fcd558ace3895da",
+    "combined_relation_verified": true
+  },
+  "reference_corpora_checked": [
+    "data/processed/patents.jsonl",
+    "data/staging/multidomain_v2/multidomain_patents.jsonl",
+    "data/staging/multidomain_v2/preview_patents.jsonl"
+  ],
+  "family_uncertainty_summary": {
+    "verified_families_in_v3": 0,
+    "needs_family_review_count": 500,
+    "shared_title_clusters_count": 3,
+    "shared_title_clusters": [
+      {
+        "normalized_title": "system and method for estimating the position and orientation of a mobile communications device in a beacon-based positioning system",
+        "publication_numbers": [
+          "US20160119755A1",
+          "US20160119761A1"
+        ]
+      },
+      {
+        "normalized_title": "reverse-phase polymerisation process",
+        "publication_numbers": [
+          "US20160159958A1",
+          "US20160159939A1"
+        ]
+      },
+      {
+        "normalized_title": "chemical compounds",
+        "publication_numbers": [
+          "US20160159819A1",
+          "US20160159781A1"
+        ]
+      }
+    ]
+  },
+  "license_status": "LICENSE_REVIEW_REQUIRED",
+  "manifest_csv_path": "artifacts/PAT-0620-D01_general_v3_physical_audit_manifest.csv",
+  "manifest_csv_sha256": "b459859d8cd6aef992ec826c662288ce608a21f8824c5d3b7cebe6c5de2124e8"
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "dataset_version": "0.2.0-pilot",
-  "created_at": "2026-11-20T13:49:19.619316+00:00",
+  "created_at": "2026-11-05T22:03:10.747504+00:00",
   "technical_domain": "Smart Irrigation and Soil Moisture Monitoring",
   "source_type": "Google Patents Public HTML Mirror",
   "total_patents": 34,
@@ -10,7 +10,7 @@
     "patents_jsonl": {
       "path": "data/processed/patents.jsonl",
       "size_bytes": 2623638,
-      "sha256": "38bfefb5bef76ce57ed86225a4ac11a791a694841292cfbd0a21605e5dc807ab",
+      "sha256": "e0a8c15ef271d729fb0034ac5a78622ef0c6f2586af5f7ee07093757d9cfcb83",
       "record_count": 34
     },
     "chunks_jsonl": {

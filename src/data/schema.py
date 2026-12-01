@@ -47,6 +47,11 @@ class PatentRecord:
     source_family_id: Optional[str] = None
     family_verification_status: str = "UNVERIFIED"
     evaluation_group_id: Optional[str] = None
+    source_version: Optional[str] = "2.0"
+    document_kind: Optional[str] = None
+    claims: list[dict[str, Any]] = field(default_factory=list)
+    claims_text: Optional[str] = None
+    domain_tags: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         """Convert dataclass to dictionary."""
@@ -58,7 +63,7 @@ class PatentChunk:
     """Passage chunk with strict provenance and section awareness (PAT-0205 / PAT-0301)."""
     chunk_id: str  # Deterministic: e.g. f"{publication_number}_{section}_{chunk_order:04d}"
     publication_number: str
-    section: str  # "TITLE", "ABSTRACT", "BACKGROUND", "DESCRIPTION"
+    section: str  # "TITLE", "ABSTRACT", "BACKGROUND", "DESCRIPTION", "CLAIMS"
     text: str
     source_url: str
     internal_chunk_locator: str  # Project internal locator e.g. f"{section.lower()}_chunk_{chunk_order:04d}"

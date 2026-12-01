@@ -258,18 +258,21 @@ def test_f_expansion_preserves_existing_labels(tmp_path):
 # 03 — Duplicate Main Guard & CLI Subprocess Test
 # ==============================================================================
 
-def test_generate_labeling_queue_cli_single_execution():
-    """Verify scripts/generate_labeling_queue.py executes exactly once when invoked from CLI."""
+def test_generate_labeling_queue_cli_single_execution(tmp_path):
+    """Verify scripts/generate_labeling_queue.py executes exactly once in temp path without touching production queue."""
+    import hashlib
     script_path = ROOT_DIR / "scripts" / "generate_labeling_queue.py"
+    pre_hash = hashlib.sha256(PROD_QUEUE_PATH.read_bytes()).hexdigest()
 
     # Count __name__ == '__main__' occurrences in source file
     content = script_path.read_text(encoding="utf-8")
     main_count = content.count('if __name__ == "__main__":')
     assert main_count == 1, f"Found {main_count} occurrences of main guard in {script_path}; expected exactly 1."
 
-    # Run as subprocess
+    tmp_queue = tmp_path / "cli_test_labeling_queue.csv"
+    # Run as subprocess targeting temporary output path
     res = subprocess.run(
-        [sys.executable, str(script_path)],
+        [sys.executable, str(script_path), "--output-path", str(tmp_queue)],
         capture_output=True,
         text=True,
         cwd=str(ROOT_DIR),
@@ -278,6 +281,10 @@ def test_generate_labeling_queue_cli_single_execution():
     assert "Done. Candidate pairs count:" in res.stdout
     # Ensure it only ran once (Done appears only once)
     assert res.stdout.count("Done. Candidate pairs count:") == 1
+    assert tmp_queue.exists()
+    # Ensure production queue was strictly untouched
+    post_hash = hashlib.sha256(PROD_QUEUE_PATH.read_bytes()).hexdigest()
+    assert pre_hash == post_hash, "CLI test mutated production labeling_queue.csv!"
 
 
 # ==============================================================================

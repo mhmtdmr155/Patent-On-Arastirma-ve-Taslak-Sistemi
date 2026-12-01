@@ -304,7 +304,7 @@ def test_t10_readiness_blocks_ready_when_only_two_evaluation_groups_labeled():
             row["human_relevance_label"] = "1" if count % 2 == 0 else "0"
             row["review_status"] = "REVIEWED"
             row["reviewer_id"] = "reviewer_ksu"
-            row["reviewed_at"] = "2026-11-05T12:00:00"
+            row["reviewed_at"] = "2026-11-05T12:00:00+00:00"
             count += 1
 
     mock_ds.queue = mock_queue

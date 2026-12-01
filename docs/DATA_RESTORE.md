@@ -20,12 +20,12 @@ Proje kapsamında yer alan patent verileri üç katmandan oluşur:
 
 ## 2. Mevcut Yerel Yedekleme Konumu
 
-Mevcut 34 patentlik doğrulanmış korpus, proje çalışma alanının dışında bağımsız yerel yedek konumuna kopyalanmıştır:
+Mevcut 34 patentlik doğrulanmış korpus, proje ana dizininde Git tarafından yoksayılan (`.gitignore`) bağımsız yerel yedek konumunda saklanmaktadır:
 
-*   **Yerel Yedekleme Dizini:** `C:\Users\mehme\Desktop\Patent_Bitirm_Data_Backup`
+*   **Yerel Yedekleme Dizini:** `Patent_Bitirm_Data_Backup` (proje kök dizini altında `.gitignore` korumalı)
 *   **Yedeklenen Dosya Sayısı:** 38 dosya (34 raw HTML + `raw_manifest.json` + `patents.jsonl` + `chunks.jsonl` + `data_manifest.json`)
 *   **Toplam Boyut:** 27,663,077 bayt (26.38 MB)
-*   **Bütünlük Manifestosu:** `C:\Users\mehme\Desktop\Patent_Bitirm_Data_Backup\backup_manifest.json`
+*   **Bütünlük Manifestosu:** `Patent_Bitirm_Data_Backup/backup_manifest.json`
 
 > [!WARNING]
 > **Felaket Kurtarma Uyarısı:** Aynı bilgisayardaki yerel yedek, tek başına tam bir felaket kurtarma (disaster recovery) güvencesi sağlamaz. Disk arızası riskine karşı verilerin ikinci bir bağımsız harici diske veya güvenli bulut alanına (Google Drive / OneDrive) arşivlenmesi önerilir.
@@ -39,8 +39,8 @@ Yerel yedek klasörü mevcutsa aşağıdaki PowerShell komutuyla saniyeler için
 
 ```powershell
 # Proje kök dizininde çalıştırın:
-Copy-Item -Path "C:\Users\mehme\Desktop\Patent_Bitirm_Data_Backup\data\*" -Destination "data\" -Recurse -Force
-Copy-Item -Path "C:\Users\mehme\Desktop\Patent_Bitirm_Data_Backup\data_manifest.json" -Destination "data_manifest.json" -Force
+Copy-Item -Path "Patent_Bitirm_Data_Backup\data\*" -Destination "data\" -Recurse -Force
+Copy-Item -Path "Patent_Bitirm_Data_Backup\data_manifest.json" -Destination "data_manifest.json" -Force
 ```
 
 ### Yöntem B: Ham HTML'lerden Deterministik Yeniden Üretim

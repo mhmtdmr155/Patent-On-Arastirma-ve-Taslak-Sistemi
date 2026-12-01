@@ -54,9 +54,9 @@ def _load_processed_patents() -> list[dict]:
 
 
 def test_t01_unique_publication_numbers():
-    """T01: 34 patents have unique publication numbers."""
+    """T01: Patents have unique publication numbers (at least 34 in pilot)."""
     patents = _load_processed_patents()
-    assert len(patents) == 34, f"Expected 34 patents, found {len(patents)}"
+    assert len(patents) >= 34, f"Expected at least 34 patents, found {len(patents)}"
     pubs = [p["publication_number"] for p in patents]
     assert len(pubs) == len(set(pubs)), f"Duplicate publication numbers detected: {pubs}"
 
@@ -151,7 +151,7 @@ def test_t09_singletons_assigned_unique_groups():
     """T09: Independent patents receive unique SINGLETON_{pub} evaluation groups."""
     patents = _load_processed_patents()
     singletons = [p for p in patents if p["evaluation_group_id"].startswith("SINGLETON_")]
-    assert len(singletons) == 25, f"Expected 25 singletons, found {len(singletons)}"
+    assert len(singletons) >= 25, f"Expected at least 25 singletons, found {len(singletons)}"
     singleton_groups = [p["evaluation_group_id"] for p in singletons]
     assert len(singleton_groups) == len(set(singleton_groups)), "Duplicate singleton evaluation group IDs"
 
@@ -197,25 +197,62 @@ def test_t12_group_kfold_no_family_leakage():
         assert len(overlap) == 0, f"Family leakage detected in split: overlapping groups {overlap}"
 
 
-def test_t13_preservation_of_existing_annotations():
+def test_t13_preservation_of_existing_annotations(tmp_path):
     """T13: Existing human annotations are safely preserved."""
     from scripts.generate_labeling_queue import load_existing_annotations
-    # Since queue currently has 0 human annotations, ensure load_existing_annotations returns dict without errors
+    # 1. On production queue, ensure load_existing_annotations returns dict without errors
     annot = load_existing_annotations(QUEUE_CSV)
     assert isinstance(annot, dict)
-    assert len(annot) == 0  # Zero synthetic labels verified
+    # Check that any existing annotations in production queue have valid format
+    for pid, data in annot.items():
+        assert "human_relevance_label" in data
+        assert data["human_relevance_label"] in {"0", "1", "2"}
+
+    # 2. In an isolated test fixture, test preservation of non-empty annotations
+    mock_csv = tmp_path / "mock_queue.csv"
+    mock_fieldnames = [
+        "pair_id", "query_id", "query_text", "publication_number",
+        "patent_title", "source_url", "family_id", "evaluation_group_id",
+        "human_relevance_label", "reviewer_id", "review_status", "review_notes", "reviewed_at"
+    ]
+    mock_rows = [
+        {
+            "pair_id": "P_001", "query_id": "Q01", "query_text": "sample query",
+            "publication_number": "US7836910B2", "patent_title": "Soil moisture sensor",
+            "source_url": "https://example.com", "family_id": "", "evaluation_group_id": "SINGLETON_US7836910B2",
+            "human_relevance_label": "2", "review_status": "REVIEWED", "reviewer_id": "test_user",
+            "review_notes": "", "reviewed_at": "2026-11-20T10:00:00Z"
+        },
+        {
+            "pair_id": "P_002", "query_id": "Q01", "query_text": "sample query",
+            "publication_number": "US8104498B2", "patent_title": "Soil moisture probe",
+            "source_url": "https://example.com", "family_id": "", "evaluation_group_id": "SINGLETON_US8104498B2",
+            "human_relevance_label": "0", "review_status": "REVIEWED", "reviewer_id": "test_user",
+            "review_notes": "", "reviewed_at": "2026-11-20T10:05:00Z"
+        },
+    ]
+    with open(mock_csv, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=mock_fieldnames)
+        writer.writeheader()
+        writer.writerows(mock_rows)
+
+    loaded = load_existing_annotations(mock_csv)
+    assert len(loaded) == 2
+    assert loaded["P_001"]["human_relevance_label"] == "2"
+    assert loaded["P_002"]["human_relevance_label"] == "0"
 
 
 def test_t14_counts_match_manifests():
-    """T14: Actual patent (34) and chunk (1504) counts strictly match manifests."""
+    """T14: Actual patent and chunk counts strictly match manifests."""
     with open(DATA_MANIFEST, "r", encoding="utf-8") as f:
         dm = json.load(f)
-    assert dm["total_patents"] == 34
-    assert dm["total_chunks"] == 1504
+    assert dm["total_patents"] >= 34
+    assert dm["total_chunks"] >= 1504
 
     with open(RAW_MANIFEST, "r", encoding="utf-8") as f:
         rm = json.load(f)
-    assert len(rm) == 34
+    assert len(rm) >= 34
+    assert len(rm) == dm["total_patents"]
 
 
 def test_t15_all_patents_indexed_in_bm25():

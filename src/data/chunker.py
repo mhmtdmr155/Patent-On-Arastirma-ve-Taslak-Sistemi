@@ -174,5 +174,44 @@ def chunk_patent_record(
         chunks.extend(desc_chunks)
         order += len(desc_chunks)
 
+    # 5. CLAIMS (Evidence section if present in record - PAT-0500-D03)
+    if getattr(record, "claims", None):
+        for c in record.claims:
+            c_num = c.get("claim_number", 1)
+            c_text = c.get("claim_text", "").strip()
+            if not c_text:
+                continue
+            is_indep = c.get("is_independent", False)
+            indep_tag = "Independent" if is_indep else "Dependent"
+            c_chunk_text = f"Claim {c_num} ({indep_tag}): {c_text}"
+            c_chunk = PatentChunk(
+                chunk_id=f"{pub}_CLAIMS_{order:04d}",
+                publication_number=pub,
+                section="CLAIMS",
+                text=c_chunk_text,
+                source_url=url,
+                internal_chunk_locator=f"claim_c{c_num}_p{order}",
+                source_document_locator=f"section=claims&claim={c_num}",
+                source_locator=f"claim_c{c_num}_p{order}",
+                chunk_order=order,
+                word_count=len(c_chunk_text.split()),
+                character_start=0,
+                character_end=len(c_chunk_text),
+            )
+            chunks.append(c_chunk)
+            order += 1
+    elif getattr(record, "claims_text", None) and record.claims_text.strip():
+        claim_chunks = _chunk_text_block(
+            record.claims_text.strip(),
+            pub,
+            "CLAIMS",
+            url,
+            start_order=order,
+            target_min_words=target_min_words,
+            target_max_words=target_max_words,
+        )
+        chunks.extend(claim_chunks)
+        order += len(claim_chunks)
+
     return chunks
 

@@ -15,7 +15,7 @@ Komut çalıştırıldıktan sonra varsayılan tarayıcınızda otomatik olarak 
 ## 2. Hangi Klasörde Komut Çalıştırılır?
 Komut her zaman projenin ana kök dizininde çalıştırılmalıdır:
 ```powershell
-cd C:\Users\mehme\Desktop\Patent_Bitirm
+cd <PROJE_KOK_DIZINI>
 ```
 Farklı bir alt klasörde çalıştırıldığında göreceli veri ve model yolları bulunamayabilir.
 
