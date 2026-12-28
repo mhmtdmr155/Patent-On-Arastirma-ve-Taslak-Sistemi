@@ -16,13 +16,15 @@ Strict Safety & Privacy Contracts:
 """
 
 from datetime import datetime, timezone
+import hashlib
 import json
 import os
+from pathlib import Path
 import re
 import socket
 import threading
 import time
-from typing import Any, Optional
+from typing import Any, Callable, Optional
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -38,18 +40,42 @@ USPTO_ODP_DOCS_URL = "https://data.uspto.gov/apis"
 GOOGLE_PATENTS_DOC_URI = "https://patents.google.com/patent/{pub}/en"
 
 
-def preview_external_query(query: str, max_length: int = 200) -> dict[str, Any]:
+def preview_external_query(
+    query: str,
+    max_length: int = 200,
+    target_endpoint: str = USPTO_ODP_SEARCH_URL,
+) -> dict[str, Any]:
     """
-    Sanitizes and truncates an outbound search query so full confidential invention disclosures,
-    multi-paragraph descriptions, or personal identifiers are not sent to external endpoints.
-    Returns transparent preview metadata to show the user prior to confirmation.
+    Sanitizes and truncates an outbound search query so emails, phone numbers, URLs, local
+    paths, secrets, and ID-like tokens are stripped before external preview/confirmation.
+    Explicitly warns that truncation is NOT a privacy guarantee.
     """
     raw = (query or "").strip()
     collapsed = re.sub(r"\s+", " ", raw)
-    # Strip basic email/phone patterns if accidentally included
+
     email_pattern = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
+    url_or_path_pattern = re.compile(r"(?:https?://\S+|[A-Za-z]:\\[^\s]+|/(?:Users|home|tmp|var|etc)/[^\s]+)")
+    secret_pattern = re.compile(r"\b(?:sk-[A-Za-z0-9]{16,}|AIza[A-Za-z0-9_\-]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|[A-Za-z0-9]{32,})\b")
+    phone_pattern = re.compile(
+        r"(?:\+\d{1,3}[\s\-.]?)?(?:\(\d{2,4}\)[\s\-.]?|\b0\d{3}[\s\-.]?|\b\d{3}[\s\-.])\d{3}[\s\-.]?\d{2,4}(?:[\s\-.]?\d{2})?\b"
+    )
+    id_pattern = re.compile(r"\b(?:\d{3}-\d{2}-\d{4}|\d{10,11})\b")
+
     email_found = bool(email_pattern.search(collapsed))
     redacted = email_pattern.sub("[REDACTED_EMAIL]", collapsed)
+
+    path_found = bool(url_or_path_pattern.search(redacted))
+    redacted = url_or_path_pattern.sub("[REDACTED_PATH_OR_URL]", redacted)
+
+    secret_found = bool(secret_pattern.search(redacted))
+    redacted = secret_pattern.sub("[REDACTED_SECRET]", redacted)
+
+    phone_found = bool(phone_pattern.search(redacted))
+    redacted = phone_pattern.sub("[REDACTED_PHONE]", redacted)
+
+    id_found = bool(id_pattern.search(redacted))
+    redacted = id_pattern.sub("[REDACTED_ID]", redacted)
+
     redacted = re.sub(r"[^\w\s\-/.,:\[\]]", " ", redacted)
     redacted = re.sub(r"\s+", " ", redacted).strip()
 
@@ -58,17 +84,45 @@ def preview_external_query(query: str, max_length: int = 200) -> dict[str, Any]:
     if truncated and not sanitized:
         sanitized = redacted[:max_length].strip()
 
+    any_redacted = any((email_found, phone_found, path_found, secret_found, id_found))
+    confidential_warning = bool(truncated or ("\n" in raw) or (len(re.findall(r"[.!?]+", raw)) >= 2) or any_redacted)
+    binding_sha = hashlib.sha256(f"{target_endpoint}|{sanitized}".encode("utf-8")).hexdigest().lower()
+
     return {
         "original_length": len(raw),
         "sanitized_query": sanitized,
         "truncated": truncated,
         "redacted_email": email_found,
-        "target_endpoint": USPTO_ODP_SEARCH_URL,
+        "redacted_phone": phone_found,
+        "redacted_paths_or_urls": path_found,
+        "redacted_secrets": secret_found,
+        "redacted_ids": id_found,
+        "any_redaction_applied": any_redacted,
+        "confidential_disclosure_warning": confidential_warning,
+        "consent_binding_sha256": binding_sha,
+        "target_endpoint": target_endpoint,
         "privacy_notice": (
-            "Yalnızca kısaltılmış teknik anahtar kelimeler harici USPTO ODP arama servisine iletilecektir; "
-            "gizli tam buluş metni ve kimlik/oturum verileri dışa aktarılmaz."
+            "Yalnızca kısaltılmış teknik anahtar kelimeler harici USPTO ODP arama servisine iletilir. "
+            "Kırpma ve otomatik maskeleme tek başına gizlilik garantisi DEĞİLDİR; gizli veya "
+            "kamuya açıklanmamış buluş metinlerini ve kişisel bilgileri harici API'ye göndermeyin."
         ),
     }
+
+
+def _read_key_from_dotenv(dotenv_path: Path) -> str:
+    if not dotenv_path.exists():
+        return ""
+    try:
+        for line in dotenv_path.read_text(encoding="utf-8", errors="ignore").splitlines():
+            st = line.strip()
+            if not st or st.startswith("#") or "=" not in st:
+                continue
+            k, v = st.split("=", 1)
+            if k.strip() in {"USPTO_ODP_API_KEY", "USPTO_API_KEY"}:
+                return v.strip().strip('"').strip("'")
+    except Exception:
+        return ""
+    return ""
 
 
 class USPTOOpenDataPortalProvider(BasePatentProvider):
@@ -78,7 +132,7 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
 
     name: str = "USPTOOpenDataPortalProvider"
     provider_type: str = "EXTERNAL_REST_API"
-    version: str = "1.0.0"
+    version: str = "1.1.0"
 
     def __init__(
         self,
@@ -89,8 +143,12 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
         max_limit: int = 25,
         search_url: str = USPTO_ODP_SEARCH_URL,
         license_accepted: bool = True,
+        transport: Optional[Callable[[Request, float], Any]] = None,
+        dotenv_path: Optional[Path] = None,
     ):
         env_key = os.environ.get("USPTO_ODP_API_KEY") or os.environ.get("USPTO_API_KEY") or ""
+        if not env_key and dotenv_path is not None:
+            env_key = _read_key_from_dotenv(Path(dotenv_path))
         self._api_key = (api_key if api_key is not None else env_key).strip()
         self.timeout_seconds = max(1.0, float(timeout_seconds))
         self.max_retries = max(0, min(int(max_retries), 3))
@@ -98,6 +156,7 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
         self.max_limit = max(1, min(int(max_limit), 25))
         self.search_url = search_url
         self.license_accepted = bool(license_accepted)
+        self._transport = transport
 
         # Sequential execution lock per USPTO ODP rule: max 1 active concurrent request per API key
         self._request_lock = threading.Lock()
@@ -150,7 +209,8 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
                 self._last_request_monotonic = time.monotonic()
                 self.requests_made += 1
                 try:
-                    with urlopen(req, timeout=self.timeout_seconds) as resp:
+                    open_fn = self._transport if self._transport is not None else (lambda r, t: urlopen(r, timeout=t))
+                    with open_fn(req, self.timeout_seconds) as resp:
                         raw_bytes = resp.read()
                         status_code = getattr(resp, "status", 200)
                         if status_code != 200:
@@ -161,6 +221,16 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
                             return None, "MALFORMED_RESPONSE", f"Invalid JSON response: {exc}"
                         if not isinstance(payload, dict):
                             return None, "MALFORMED_RESPONSE", "Expected JSON object payload from USPTO ODP."
+                        if not isinstance(payload.get("patentFileWrapperDataBag"), list):
+                            return None, "MALFORMED_RESPONSE", "Missing or non-list 'patentFileWrapperDataBag' in USPTO ODP payload."
+                        if "count" in payload and payload.get("count") is not None:
+                            cnt_val = payload.get("count")
+                            if isinstance(cnt_val, bool):
+                                return None, "MALFORMED_RESPONSE", f"Invalid boolean count field: {cnt_val!r}"
+                            try:
+                                int(cnt_val)
+                            except (ValueError, TypeError):
+                                return None, "MALFORMED_RESPONSE", f"Non-integer count field in USPTO ODP payload: {cnt_val!r}"
                         return payload, "OK", None
                 except HTTPError as exc:
                     code = exc.code
@@ -294,17 +364,41 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
         limit: int = 10,
         offset: int = 0,
         user_confirmed: bool = False,
+        expected_sanitized_query: Optional[str] = None,
+        expected_target_endpoint: Optional[str] = None,
     ) -> dict[str, Any]:
         """
         Executes consented external bibliographic discovery and returns explicit diagnostics + results.
-        Never performs outbound HTTP requests without BOTH user_confirmed=True and an API key.
+        Never performs outbound HTTP requests without BOTH user_confirmed=True, matching preview
+        binding (when supplied), and an API key.
         """
-        preview = preview_external_query(query)
+        preview = preview_external_query(query, target_endpoint=self.search_url)
         clean_q = preview["sanitized_query"]
 
         if not user_confirmed:
             self.last_call_status = ProviderAccessStatus.CONSENT_REQUIRED.value
             self.last_error = "Explicit user approval required before sending query externally."
+            return {
+                "status": self.last_call_status,
+                "access_status": ProviderAccessStatus.CONSENT_REQUIRED.value,
+                "results": [],
+                "query_preview": preview,
+                "error": self.last_error,
+            }
+
+        if expected_sanitized_query is not None and expected_sanitized_query != clean_q:
+            self.last_call_status = "CONSENT_MISMATCH"
+            self.last_error = "Approved preview query does not match current outbound sanitized query."
+            return {
+                "status": self.last_call_status,
+                "access_status": ProviderAccessStatus.CONSENT_REQUIRED.value,
+                "results": [],
+                "query_preview": preview,
+                "error": self.last_error,
+            }
+        if expected_target_endpoint is not None and expected_target_endpoint != self.search_url:
+            self.last_call_status = "CONSENT_MISMATCH"
+            self.last_error = "Approved target endpoint does not match provider search URL."
             return {
                 "status": self.last_call_status,
                 "access_status": ProviderAccessStatus.CONSENT_REQUIRED.value,
@@ -359,11 +453,13 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
             }
 
         parsed = self._parse_search_bag(payload, request_url=url)
+        raw_count = payload.get("count")
+        total_cnt = int(raw_count) if raw_count is not None else len(parsed)
         return {
             "status": "OK",
             "access_status": ProviderAccessStatus.AVAILABLE.value,
             "results": parsed,
-            "total_count": int(payload.get("count") or len(parsed)),
+            "total_count": total_cnt,
             "request_identifier": payload.get("requestIdentifier"),
             "query_preview": preview,
             "request_url": url,
@@ -430,6 +526,10 @@ class USPTOOpenDataPortalProvider(BasePatentProvider):
             "version": self.version,
             "official_docs_url": USPTO_ODP_DOCS_URL,
             "search_endpoint": self.search_url,
+            "http_methods_supported": ["GET", "POST"],
+            "pagination_params": ["offset", "limit"],
+            "auth_header": "X-API-KEY",
+            "docs_verified_date": "2026-12-27",
             "access_status": access.value,
             "api_key_configured": self.has_api_key,
             "requires_network": True,

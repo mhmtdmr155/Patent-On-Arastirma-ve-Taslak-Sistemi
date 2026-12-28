@@ -59,9 +59,10 @@ class GeneralFeatureExtractor:
     - Never inspects human_relevance_label, reviewer_id, or review_status.
     """
 
-    def __init__(self, avg_corpus_word_count: Optional[float] = None):
+    def __init__(self, avg_corpus_word_count: Optional[float] = None, normalize_turkish: bool = False):
         self.avg_corpus_word_count: float = max(float(avg_corpus_word_count or 1.0), 1.0)
         self.is_fitted: bool = avg_corpus_word_count is not None
+        self.normalize_turkish: bool = bool(normalize_turkish)
         self.feature_means_: Optional[np.ndarray] = None
         self.feature_stds_: Optional[np.ndarray] = None
 
@@ -77,8 +78,16 @@ class GeneralFeatureExtractor:
         patent_lookup: dict[str, dict[str, Any]],
         query_lookup: Optional[dict[str, dict[str, Any]]] = None,
         chunk_lookup: Optional[dict[str, dict[str, Any]]] = None,
+        allow_legacy_evidence_chunk_id: bool = True,
     ) -> "GeneralFeatureExtractor":
         """Fits corpus average word count and feature mean/std strictly on training pairs."""
+        if not allow_legacy_evidence_chunk_id:
+            for pair in train_pairs:
+                if "evidence_chunk_id" in pair:
+                    raise ValueError(
+                        "evidence_chunk_id is forbidden in ML feature extraction when "
+                        "allow_legacy_evidence_chunk_id=False; use retrieval-selected best_passage_text."
+                    )
         seen_pubs: set[str] = set()
         word_counts: list[int] = []
         for pair in train_pairs:
@@ -95,7 +104,7 @@ class GeneralFeatureExtractor:
             max_bm25_by_q: dict[str, float] = {}
             for pair in train_pairs:
                 qid = str(pair.get("query_id") or "")
-                sc = max(float(pair.get("bm25_score") or 0.0), 0.0)
+                sc = max(float(pair.get("raw_bm25_score", pair.get("bm25_score", 0.0)) or 0.0), 0.0)
                 if sc > max_bm25_by_q.get(qid, 0.0):
                     max_bm25_by_q[qid] = sc
 
@@ -105,15 +114,31 @@ class GeneralFeatureExtractor:
                 pub = str(pair.get("publication_number") or "").strip().upper()
                 q_obj = (query_lookup or {}).get(qid, {})
                 p_obj = patent_lookup.get(pub, {})
-                ev_id = str(pair.get("evidence_chunk_id") or "")
-                passage_txt = (chunk_lookup or {}).get(ev_id, {}).get("text") if ev_id else None
+                if "best_passage_text" in pair:
+                    passage_txt = pair.get("best_passage_text")
+                elif allow_legacy_evidence_chunk_id:
+                    ev_id = str(pair.get("evidence_chunk_id") or "")
+                    passage_txt = (chunk_lookup or {}).get(ev_id, {}).get("text") if ev_id else None
+                else:
+                    passage_txt = None
+                raw_sc = float(pair.get("raw_bm25_score", pair.get("bm25_score", 0.0)) or 0.0)
+                max_q_sc = float(
+                    pair.get("max_query_bm25_score")
+                    if pair.get("max_query_bm25_score") is not None
+                    else max_bm25_by_q.get(qid, 0.0)
+                )
+                target_cpcs = (
+                    pair.get("target_cpc_prefixes")
+                    if pair.get("target_cpc_prefixes") is not None
+                    else q_obj.get("target_cpc_prefixes")
+                )
                 fdict = self.extract_features_for_pair(
                     query_text=str(pair.get("query_text") or q_obj.get("query_text") or ""),
                     patent_record=p_obj,
-                    raw_bm25_score=float(pair.get("bm25_score") or 0.0),
-                    max_query_bm25_score=max_bm25_by_q.get(qid, 0.0),
+                    raw_bm25_score=raw_sc,
+                    max_query_bm25_score=max_q_sc,
                     best_passage_text=passage_txt,
-                    query_target_cpcs=q_obj.get("target_cpc_prefixes"),
+                    query_target_cpcs=target_cpcs,
                 )
                 vecs.append(self.to_vector(fdict))
             mat = np.asarray(vecs, dtype=float)
@@ -130,9 +155,18 @@ class GeneralFeatureExtractor:
         max_query_bm25_score: float = 0.0,
         best_passage_text: Optional[str] = None,
         query_target_cpcs: Any = None,
+        normalize_turkish: Optional[bool] = None,
     ) -> dict[str, float]:
         """Extract 8 domain-agnostic, leakage-free numeric features for a single (query, patent) pair."""
-        q_tokens = set(tokenize(query_text, remove_stopwords=True))
+        use_tr_norm = self.normalize_turkish if normalize_turkish is None else bool(normalize_turkish)
+        effective_query = query_text
+        if use_tr_norm and query_text:
+            from src.retrieval.catalog_search import normalize_turkish_technical_query
+
+            norm_info = normalize_turkish_technical_query(query_text)
+            if norm_info.get("is_expanded"):
+                effective_query = str(norm_info["expanded_query"])
+        q_tokens = set(tokenize(effective_query, remove_stopwords=True))
         q_len = max(len(q_tokens), 1)
 
         f1_raw_score = float(max(raw_bm25_score, 0.0))

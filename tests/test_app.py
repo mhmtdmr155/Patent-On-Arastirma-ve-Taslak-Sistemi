@@ -308,13 +308,15 @@ def test_app_subsequent_invention_save_after_reset() -> None:
 
 
 def test_scope_and_future_modules_not_implemented() -> None:
-    """T10: Gelecek modüllerin statülerinin 'Henüz geliştirilmedi' olduğunu doğrular."""
+    """T10: Sistem modül durumlarının güncel gerçek envanteri ve ML/insan sınırlarını doğru gösterdiğini doğrular."""
     at = AppTest.from_file(APP_PATH)
     at.run()
 
     assert len(at.status) >= 3
-    for s in at.status:
-        assert "Henüz geliştirilmedi" in s.label
+    labels = [s.label for s in at.status]
+    assert any("BM25 Aktif" in lb and "ML_NOT_TRAINED" in lb for lb in labels)
+    assert any("Modüler" in lb or "Yerel LLM" in lb for lb in labels)
+    assert any("HUMAN_EXPERT_REVIEW_PENDING" in lb for lb in labels)
 
     assert at.session_state["search_results"] == []
     assert at.session_state["comparison_data"] == {}

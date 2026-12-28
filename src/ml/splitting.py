@@ -254,3 +254,191 @@ def fit_transform_tfidf_no_leakage(
     X_train = vectorizer.fit_transform(train_texts).toarray()
     X_test = vectorizer.transform(test_texts).toarray()
     return X_train, X_test, vectorizer
+
+
+def lodo_domain_split(
+    records: list[dict[str, Any]],
+    strict_family_isolation: bool = False,
+) -> Generator[tuple[str, list[int], list[int], dict[str, Any]], None, None]:
+    """
+    Leave-One-Domain-Out (LODO) cross-validation split over `domain_id`.
+    When `strict_family_isolation=True`, removes any training record whose `evaluation_group_id`
+    overlaps with the held-out domain's validation set and reports dropped indices transparently.
+    """
+    domains = sorted({str(r["domain_id"]).strip() for r in records if str(r.get("domain_id") or "").strip()})
+    if len(domains) < 2:
+        raise ValueError(f"Need at least 2 distinct domains for LODO split, found {domains}.")
+
+    for dom in domains:
+        val_idx = [i for i, r in enumerate(records) if str(r["domain_id"]).strip() == dom]
+        raw_train_idx = [i for i, r in enumerate(records) if str(r["domain_id"]).strip() != dom]
+        val_groups = {str(records[i]["evaluation_group_id"]) for i in val_idx}
+        raw_train_groups = {str(records[i]["evaluation_group_id"]) for i in raw_train_idx}
+        overlap_groups = sorted(raw_train_groups & val_groups)
+
+        if strict_family_isolation:
+            train_idx = [i for i in raw_train_idx if str(records[i]["evaluation_group_id"]) not in val_groups]
+            dropped_idx = [i for i in raw_train_idx if str(records[i]["evaluation_group_id"]) in val_groups]
+            exclusion_reason = "CROSS_DOMAIN_EVALUATION_GROUP_OVERLAP" if dropped_idx else "NONE"
+            tr_g_after = {str(records[i]["evaluation_group_id"]) for i in train_idx}
+            if not tr_g_after.isdisjoint(val_groups):
+                raise RuntimeError(f"Strict LODO family leakage persisted in {dom}: {tr_g_after & val_groups}")
+        else:
+            train_idx = raw_train_idx
+            dropped_idx = []
+            exclusion_reason = "NONE"
+
+        tr_q = {str(records[i]["query_id"]) for i in train_idx}
+        va_q = {str(records[i]["query_id"]) for i in val_idx}
+        if not tr_q.isdisjoint(va_q):
+            raise RuntimeError(f"LODO query leakage detected in {dom}: {tr_q & va_q}")
+
+        meta = {
+            "held_out_domain": dom,
+            "strict_family_isolation": strict_family_isolation,
+            "raw_train_count": len(raw_train_idx),
+            "overlapping_evaluation_groups_before_drop": overlap_groups,
+            "dropped_indices": dropped_idx,
+            "dropped_pair_ids": [str(records[i]["pair_id"]) for i in dropped_idx],
+            "exclusion_reason": exclusion_reason,
+        }
+        yield dom, train_idx, val_idx, meta
+
+
+def _summarize_fold_telemetry(
+    records: list[dict[str, Any]],
+    protocol_name: str,
+    fold_id: str,
+    train_idx: list[int],
+    val_idx: list[int],
+    dropped_idx: list[int],
+    exclusion_reason: str,
+    ranking_scope_label: str,
+    expected_query_size: int = 11,
+    extra: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    def _class_dist(idxs: list[int]) -> dict[str, int]:
+        counts = {"0": 0, "1": 0, "2": 0}
+        for i in idxs:
+            lbl = str(records[i].get("y_graded", records[i].get("final_ai_label", ""))).strip()
+            if lbl in counts:
+                counts[lbl] += 1
+        return counts
+
+    tr_q = sorted({str(records[i]["query_id"]) for i in train_idx})
+    va_q = sorted({str(records[i]["query_id"]) for i in val_idx})
+    tr_g = sorted({str(records[i]["evaluation_group_id"]) for i in train_idx})
+    va_g = sorted({str(records[i]["evaluation_group_id"]) for i in val_idx})
+
+    va_q_counts: dict[str, int] = defaultdict(int)
+    for i in val_idx:
+        va_q_counts[str(records[i]["query_id"])] += 1
+    full_va_q = sum(1 for c in va_q_counts.values() if c == expected_query_size)
+    partial_va_q = sum(1 for c in va_q_counts.values() if c < expected_query_size)
+
+    tr_cd = _class_dist(train_idx)
+    va_cd = _class_dist(val_idx)
+    tr_has_neg = tr_cd["0"] > 0
+    tr_has_pos = (tr_cd["1"] + tr_cd["2"]) > 0
+
+    entry: dict[str, Any] = {
+        "protocol_name": protocol_name,
+        "fold_id": fold_id,
+        "train_indices": train_idx,
+        "val_indices": val_idx,
+        "dropped_indices": dropped_idx,
+        "train_pairs": len(train_idx),
+        "val_pairs": len(val_idx),
+        "dropped_pairs": len(dropped_idx),
+        "dropped_pair_ids": [str(records[i]["pair_id"]) for i in dropped_idx],
+        "exclusion_reason": exclusion_reason,
+        "train_queries_count": len(tr_q),
+        "val_queries_count": len(va_q),
+        "train_queries": tr_q,
+        "val_queries": va_q,
+        "train_evaluation_groups_count": len(tr_g),
+        "val_evaluation_groups_count": len(va_g),
+        "query_overlap_count": len(set(tr_q) & set(va_q)),
+        "evaluation_group_overlap_count": len(set(tr_g) & set(va_g)),
+        "train_class_dist": tr_cd,
+        "val_class_dist": va_cd,
+        "full_val_queries_count": full_va_q,
+        "partial_val_queries_count": partial_va_q,
+        "trainable_binary": tr_has_neg and tr_has_pos,
+        "val_has_both_binary_classes": (va_cd["0"] > 0) and ((va_cd["1"] + va_cd["2"]) > 0),
+        "ranking_scope_label": ranking_scope_label,
+    }
+    if extra:
+        entry.update(extra)
+    return entry
+
+
+def build_protocol_folds(
+    records: list[dict[str, Any]],
+    protocol_name: str,
+    expected_query_size: int = 11,
+    seed: int = 42,
+) -> list[dict[str, Any]]:
+    """
+    Construct standardized, leakage-audited fold descriptors for all supported protocols:
+    - protocol_A: 4-fold query-aware GroupKFold (zero query leakage; full validation queries)
+    - protocol_B: 3-fold family-aware GroupKFold (zero family leakage; partial validation queries only)
+    - protocol_C: strict 2D joint query+family holdout with boundary exclusion
+    - lodo_standard: 7-fold Leave-One-Domain-Out (reports family overlap honestly)
+    - lodo_strict_family: 7-fold LODO dropping cross-domain overlapping families from train
+    """
+    folds: list[dict[str, Any]] = []
+    if protocol_name == "protocol_A":
+        for fi, (tr, va) in enumerate(query_aware_kfold_split(records, n_splits=4), start=1):
+            folds.append(
+                _summarize_fold_telemetry(
+                    records, protocol_name, f"A_fold_{fi}", tr, va, [], "NONE",
+                    "FULL_QUERY_RANKING", expected_query_size=expected_query_size,
+                )
+            )
+    elif protocol_name == "protocol_B":
+        for fi, (tr, va) in enumerate(family_aware_kfold_split(records, n_splits=3), start=1):
+            folds.append(
+                _summarize_fold_telemetry(
+                    records, protocol_name, f"B_fold_{fi}", tr, va, [], "NONE",
+                    "PARTIAL_QUERY_WITHIN_FOLD_ONLY", expected_query_size=expected_query_size,
+                )
+            )
+    elif protocol_name == "protocol_C":
+        j = joint_query_family_split(records, test_query_ratio=0.25, seed=seed)
+        dropped = list(j["dropped_cross_boundary_indices"])
+        folds.append(
+            _summarize_fold_telemetry(
+                records, protocol_name, "C_holdout_1",
+                list(j["train_indices"]), list(j["test_indices"]), dropped,
+                "JOINT_2D_CROSS_BOUNDARY_EXCLUSION" if dropped else "NONE",
+                "PARTIAL_QUERY_BOUNDARY_EXCLUDED" if dropped else "FULL_QUERY_RANKING",
+                expected_query_size=expected_query_size,
+                extra={
+                    "bipartite_components_count": j["bipartite_components_count"],
+                    "boundary_note": j["boundary_note"],
+                },
+            )
+        )
+    elif protocol_name == "lodo_standard":
+        for dom, tr, va, meta in lodo_domain_split(records, strict_family_isolation=False):
+            folds.append(
+                _summarize_fold_telemetry(
+                    records, protocol_name, f"LODO_{dom}", tr, va, [], "NONE",
+                    "FULL_QUERY_RANKING", expected_query_size=expected_query_size,
+                    extra=meta,
+                )
+            )
+    elif protocol_name == "lodo_strict_family":
+        for dom, tr, va, meta in lodo_domain_split(records, strict_family_isolation=True):
+            folds.append(
+                _summarize_fold_telemetry(
+                    records, protocol_name, f"LODO_STRICT_{dom}", tr, va,
+                    list(meta["dropped_indices"]), str(meta["exclusion_reason"]),
+                    "FULL_QUERY_RANKING", expected_query_size=expected_query_size,
+                    extra=meta,
+                )
+            )
+    else:
+        raise ValueError(f"Unsupported protocol_name: {protocol_name!r}")
+    return folds

@@ -601,14 +601,16 @@ class _StubBytesResp:
 
 
 def test_section01_external_provider_known_debt_behavior() -> None:
+    """R08 v1.1.0 closed both old PAT-0700 known debts: non-integer count & missing bag now return MALFORMED_RESPONSE."""
     prov = USPTOOpenDataPortalProvider(api_key="k", min_interval_seconds=0.0)
     with patch("src.data.providers.uspto_odp.urlopen", return_value=_StubBytesResp({"count": "invalid", "patentFileWrapperDataBag": []})):
-        with pytest.raises(ValueError):
-            prov.discover_with_status("battery sensor", user_confirmed=True)
+        res_bad_count = prov.discover_with_status("battery sensor", user_confirmed=True)
+        assert res_bad_count["status"] == "MALFORMED_RESPONSE"
+        assert res_bad_count["results"] == []
 
     with patch("src.data.providers.uspto_odp.urlopen", return_value=_StubBytesResp({"unexpectedKey": []})):
         res = prov.discover_with_status("battery sensor", user_confirmed=True)
-        assert res["status"] == "OK"
+        assert res["status"] == "MALFORMED_RESPONSE"
         assert res["results"] == []
 
 

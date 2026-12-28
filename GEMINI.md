@@ -90,6 +90,7 @@ Bundan sonraki tüm teknik raporlar için istisnasız uygulanacak görsel ve yap
 1.  **Tek Kod Bloğu Zorunluluğu:** Raporun teknik içeriği başından sonuna kadar MUTLAKA TEK BİR KOD BLOĞU (` ```text ... ``` `) içinde yer almalıdır. Araya serpiştirilmiş veya parçalanmış bloklar yasaktır.
 2.  **En Sonda Tıklanabilir Dosya ve Klasör Yolu:** Yanıtın EN SONUNDA (kod bloğunun altında), ChatGPT'ye gönderilecek teslimat dosyasının tam yerel dosya yolu ve bulunduğu klasör tıklanabilir markdown linki (`file:///...`) formatında sunulmalıdır.
 3.  **Renkli ve Belirgin Dosya Vurgusu:** Kullanıcının teslim edilecek dosyayı anında ve net görebilmesi için yanıtın en sonundaki bu alert kutusunda (`> [!IMPORTANT]`), dosya adı belirgin renk ve puntoyla (`<span style="color:#00e676; font-size:1.15em; font-weight:bold;">dosya_adi.zip</span>`) açıkça vurgulanmalıdır.
+4.  **Tek Teslimat Klasörü Zorunluluğu:** Her görev sonunda ChatGPT'ye teslim edilecek tüm dosyalar (teknik rapor `.md`, denetim paketi `.zip` vb.), orijinal konumları (`docs/daily/`, `data/staging/` vb.) bozulmadan korunarak ayrıca `.gitignore` tarafından korunan tek bir görev klasörüne (`outputs/teslimat/<GÖREV_KODU>/`) kopyalanmalıdır. Yanıtın en sonundaki `> [!IMPORTANT]` kutusu, kullanıcının tüm teslim dosyalarını tek yerden kolayca kopyalayabilmesi için doğrudan bu birleşik teslimat klasörüne ve içindeki dosyalara tıklanabilir link vermelidir.
 
 ### KALICI KURAL 10: Bağlam (Context) İzleme ve Düzenli Sıkıştırma Protokolü
 
@@ -109,3 +110,10 @@ Bundan sonraki tüm teknik raporlar için istisnasız uygulanacak görsel ve yap
 
 - **Genel Amaçlı Vizyon:** Sistem yalnızca belirli alanlarla kısıtlanamaz; CPC A-H tüm teknik sınıflardaki buluşları işleyebilecek 3 katmanlı (Katman A: Geniş Metadata, Katman B: Doğrulanmış Yerel Tam Metin, Katman C: Açık Kaynak Fallback) mimaride geliştirilir.
 - **Sıfır Yanlış Yenilik İddiası:** Taranan yerel veya harici veri tabanında benzer patent bulunamaması durumunda asla "buluş kesinlikle yenidir" iddiasında bulunulamaz; `CoverageReport` veri sözleşmesi ile taranan kaynaklar, alan temsil düzeyi ve resmi patent incelemesi yerine geçmediğine dair yasal uyarılar daima açıkça sunulur.
+
+### KALICI KURAL 13: Kalite Önceliği, Yapay Süre/Deney Sınırı Yasağı ve Checkpoint Zorunluluğu
+
+- **Kalite Önceliği:** Çalışma süresine veya bilimsel olarak gerekli deney sayısına yapay sınır konulmaz. Hızdan önce doğruluk, bilimsel güvenilirlik ve yazılım kalitesi gelir.
+- **Yapay Deney Sınırının Kaldırılması:** Önceki maksimum 4 adet 7B koşusu gibi yapay üst sınırlar kaldırılmıştır. Bilimsel olarak gerekli tüm gerçek yerel deneyler eksiksiz tamamlanır; ancak bilimsel katkı sağlamayan gereksiz tekrarlardan kaçınılır.
+- **Checkpoint Zorunluluğu:** Uzun süreli tüm gerçek deney ve değerlendirme koşularında atomik, kaldığı yerden devam ettirilebilir (resumable) checkpoint mekanizması kullanılır.
+- **Bilimsel Dürüstlük:** Başarısız veya engellenen deneyler asla gizlenmez veya paydadan çıkarılmaz; tüm deneme geçmişi şeffaf şekilde kayıt altına alınır.

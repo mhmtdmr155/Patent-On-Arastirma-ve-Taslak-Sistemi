@@ -1,0 +1,625 @@
+{
+  "draft_status": "DRAFT_WITH_ISSUES",
+  "mode": "RAG",
+  "output_language": "tr",
+  "provider_id": "ollama_local",
+  "model_id": "qwen2.5:3b-instruct",
+  "model_version": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "is_mock_output": false,
+  "evidence_bundle": {
+    "schema_version": "RAG_EVIDENCE_SCHEMA_V1",
+    "query_original": "Sıcaklık Telafili Güneş Enerjili Damla Sulama Düzeneği\nOpen-Field Drop Sensor Measures Soil Temperature Changes in Ambient Soil Temperatures.\nAutomates Solenoid Dropping Timing Using Capacitive Soil Moisture Sensor and Thermal Compensation with Solar Panel.\nCapacitive soil moisture sensor, temperature sensor, solar panel, solenoid valve, microcontroller:\n1. Measure Soil Moisture and Temperature. 2. Apply thermal compensation. 3. Automatic valve control. temperature compensation drip irrigation solar cell apparatus measurement",
+    "query_retrieval": "temperature telafili enerjili drip irrigation apparatus open-field drop sensor measures soil changes in ambient temperatures automates solenoid dropping timing using capacitive moisture and thermal compensation with panel valve 1 measure 2 apply 3 automatic control cell measurement",
+    "corpus_version": "GENERAL_V3",
+    "ranking_method": "BM25",
+    "ml_rerank_status": "ML_NOT_TRAINED",
+    "candidate_pool_k": 30,
+    "max_patents": 5,
+    "max_patents_per_family": 1,
+    "total_positive_bm25_matches": 609,
+    "eligible_patents_count_in_corpus": 560,
+    "excluded_ineligible_patents_before_selection": 49,
+    "excluded_ineligible_sample_pubs": [
+      "US9301461B2",
+      "US7836910B2",
+      "US8104498B2",
+      "US8671969B2",
+      "US10085393B2",
+      "US7944220B2",
+      "US6657443B2",
+      "US10716269B2",
+      "US11064664B2",
+      "US8849461B2"
+    ],
+    "selected_patents": [
+      {
+        "publication_number": "US20170208755A1",
+        "official_title": "FLOW CONTROL CENTER",
+        "patent_family": "SINGLETON_HUPD_V3_US20170208755A1",
+        "retrieval_score": 36.1677,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/15008348.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_AND_RAW_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 20,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 213
+      },
+      {
+        "publication_number": "US20160128637A1",
+        "official_title": "Apparatus for Generating Data Output Containing Physiological and Motion-Related Information",
+        "patent_family": "SINGLETON_HUPD_US20160128637A1",
+        "retrieval_score": 29.7256,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14996332.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_SHA256_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 20,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 431
+      },
+      {
+        "publication_number": "US20160146823A1",
+        "official_title": "METHODS, COMPOSITIONS AND SYSTEMS FOR MICROFLUIDIC ASSAYS",
+        "patent_family": "SINGLETON_HUPD_V3_US20160146823A1",
+        "retrieval_score": 28.3904,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14903012.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_AND_RAW_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 110,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 80
+      },
+      {
+        "publication_number": "US20160213332A1",
+        "official_title": "MEASURING APPARATUS AND MEASURING METHOD",
+        "patent_family": "SINGLETON_HUPD_US20160213332A1",
+        "retrieval_score": 26.9154,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14996924.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_SHA256_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 12,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 137
+      },
+      {
+        "publication_number": "US20160122698A1",
+        "official_title": "APPARATUS AND METHOD FOR DETECTING AND IDENTIFYING MICROORGANISMS",
+        "patent_family": "SINGLETON_HUPD_V3_US20160122698A1",
+        "retrieval_score": 26.8559,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14993597.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_AND_RAW_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 12,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 175
+      }
+    ],
+    "evidence_items": [
+      {
+        "evidence_id": "EV-01",
+        "publication_number": "US20170208755A1",
+        "official_title": "FLOW CONTROL CENTER",
+        "patent_family": "SINGLETON_HUPD_V3_US20170208755A1",
+        "section_type": "CLAIMS",
+        "chunk_id": "US20170208755A1_CLAIMS_0031",
+        "claim_number": 3,
+        "original_text": "Claim 3 (Dependent): The flow control center of claim 1 further comprising: a sensor assembly incorporating said barometric sensor and a soil moisture sensor, said barometric sensor and said soil moisture sensor positioned side-by-side in a housing of said sensor assembly, said soil moisture sensor configured to sense a level of soil moisture and emit a second signal corresponding to the level of soil moisture to said computing device, said sensor assembly including a stake portion extending from said housing and drivable in the ground, a sensing wire extending from said soil moisture sensor through said housing and along said stake portion.",
+        "verified_source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/15008348.json",
+        "source_coverage": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "source_hash": "cfdf6c73d43c866bff8339824ae9a158b47bb449b26288f634dcf82c41ee0cad",
+        "retrieval_score": 29.4025,
+        "evidence_eligibility_status": "RAG_ELIGIBLE_VERIFIED_FULLTEXT",
+        "internal_chunk_locator": "claim_c3_p31",
+        "source_document_locator": "section=claims&claim=3",
+        "rerank_method": "BM25",
+        "estimated_tokens": 163,
+        "untrusted_data_notice": "UNTRUSTED_PATENT_EVIDENCE_DATA_NOT_INSTRUCTION"
+      },
+      {
+        "evidence_id": "EV-02",
+        "publication_number": "US20160128637A1",
+        "official_title": "Apparatus for Generating Data Output Containing Physiological and Motion-Related Information",
+        "patent_family": "SINGLETON_HUPD_US20160128637A1",
+        "section_type": "DESCRIPTION",
+        "chunk_id": "US20160128637A1_DESCRIPTION_0038",
+        "claim_number": null,
+        "original_text": "A battery 36, such as a lithium polymer battery or other portable battery, may be mounted to the main circuit board 20 and may be charged via a USB charge port 38. Although not shown in FIG. 1, an ear hook may be attached to the base 12 or housing 14 to help stabilize the earbud 30 and headset 10 worn by a subject and such that the earbud 30 is consistently placed at the same location within the ear canal of a subject. In the illustrated embodiment, the earbud housing 16 is in acoustical communication with the speaker 22 and includes an aperture 34a through which sound from the speaker 22 can pass. However, additional apertures may also be utilized. The cover 18 also includes at least one aperture 34b through which sound from the speaker 22 can pass. The thermopile 28 is used as a heat sensor and measures thermal radiation from the ear of a subject via the acoustic apertures 34a, 34b. Additional or other sensors may be in the location of the thermopile 28, aligned towards the tympanic membrane, to sense other forms of energy, such as acoustic, mechanical, chemical, optical, or nuclear energy from the tympanic membrane region. For example, a photodetector may replace the thermopile 28 to measure light scattering off the tympanic membrane. The cover 18 includes light transmissive material in a portion 19 thereof that is referred to as a light-guiding region. The light transmissive material in light-guiding region 19 is in optical communication with the optical emitter 24 and detectors 26.",
+        "verified_source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14996332.json",
+        "source_coverage": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "source_hash": "6043dd93b462c0376917a9a1f05715505243beb28d544d8165da5aea7dae6fd0",
+        "retrieval_score": 15.5726,
+        "evidence_eligibility_status": "RAG_ELIGIBLE_VERIFIED_FULLTEXT",
+        "internal_chunk_locator": "description_p38",
+        "source_document_locator": "section=description",
+        "rerank_method": "BM25",
+        "estimated_tokens": 378,
+        "untrusted_data_notice": "UNTRUSTED_PATENT_EVIDENCE_DATA_NOT_INSTRUCTION"
+      },
+      {
+        "evidence_id": "EV-03",
+        "publication_number": "US20160146823A1",
+        "official_title": "METHODS, COMPOSITIONS AND SYSTEMS FOR MICROFLUIDIC ASSAYS",
+        "patent_family": "SINGLETON_HUPD_V3_US20160146823A1",
+        "section_type": "CLAIMS",
+        "chunk_id": "US20160146823A1_CLAIMS_0247",
+        "claim_number": 76,
+        "original_text": "Claim 76 (Dependent): The system of any one of claims 74 to 75, wherein the electro-actuated valve is a solenoid valve.",
+        "verified_source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14903012.json",
+        "source_coverage": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "source_hash": "a17f70ff8d8e6aca16becc20bcc590ba82122100e2caf6b8c0aee0213cd9ed6a",
+        "retrieval_score": 18.0012,
+        "evidence_eligibility_status": "RAG_ELIGIBLE_VERIFIED_FULLTEXT",
+        "internal_chunk_locator": "claim_c76_p247",
+        "source_document_locator": "section=claims&claim=76",
+        "rerank_method": "BM25",
+        "estimated_tokens": 30,
+        "untrusted_data_notice": "UNTRUSTED_PATENT_EVIDENCE_DATA_NOT_INSTRUCTION"
+      },
+      {
+        "evidence_id": "EV-04",
+        "publication_number": "US20160213332A1",
+        "official_title": "MEASURING APPARATUS AND MEASURING METHOD",
+        "patent_family": "SINGLETON_HUPD_US20160213332A1",
+        "section_type": "CLAIMS",
+        "chunk_id": "US20160213332A1_CLAIMS_0032",
+        "claim_number": null,
+        "original_text": "Claim 7 (Dependent): The measuring apparatus according to claim 1, wherein the blood pressure calculating section is configured to calculate the pulse pressure before the measurement of the pulse wave, and wherein the pulse wave measuring section is configured to measure the pulse wave consecutively after the calculation of the pulse pressure.",
+        "verified_source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14996924.json",
+        "source_coverage": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "source_hash": "bd0d3b6817a12dc75ce1673fcd82471d1c38fc494b9c0548415e00ad1db56732",
+        "retrieval_score": 16.1623,
+        "evidence_eligibility_status": "RAG_ELIGIBLE_VERIFIED_FULLTEXT",
+        "internal_chunk_locator": "claim_c7_p32",
+        "source_document_locator": "section=claims&claim=7",
+        "rerank_method": "BM25",
+        "estimated_tokens": 87,
+        "untrusted_data_notice": "UNTRUSTED_PATENT_EVIDENCE_DATA_NOT_INSTRUCTION"
+      },
+      {
+        "evidence_id": "EV-05",
+        "publication_number": "US20160122698A1",
+        "official_title": "APPARATUS AND METHOD FOR DETECTING AND IDENTIFYING MICROORGANISMS",
+        "patent_family": "SINGLETON_HUPD_V3_US20160122698A1",
+        "section_type": "CLAIMS",
+        "chunk_id": "US20160122698A1_CLAIMS_0068",
+        "claim_number": 12,
+        "original_text": "Claim 12 (Dependent): A method for analyzing a food, blood, semen, sputum, mucous, feces, soil or water sample for a bacterial contaminant comprising depositing a food, blood, semen, sputum, mucous, feces, soil or water sample onto or into the medium of the apparatus of claim 1 and monitoring spectroscopic, transmission or reflectance responses of the plurality of chemoresponsive dyes thereby analyzing a food, blood, semen, sputum, mucous, feces, soil or water sample for a bacterial contaminant.",
+        "verified_source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14993597.json",
+        "source_coverage": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "source_hash": "c260a1f48f94325cbb865280072f44129fd6fa4a6bd0e887086e42140ff3ad66",
+        "retrieval_score": 12.8073,
+        "evidence_eligibility_status": "RAG_ELIGIBLE_VERIFIED_FULLTEXT",
+        "internal_chunk_locator": "claim_c12_p68",
+        "source_document_locator": "section=claims&claim=12",
+        "rerank_method": "BM25",
+        "estimated_tokens": 125,
+        "untrusted_data_notice": "UNTRUSTED_PATENT_EVIDENCE_DATA_NOT_INSTRUCTION"
+      }
+    ],
+    "duplicate_passages_removed": 0,
+    "family_clusters_represented": [
+      "SINGLETON_HUPD_US20160128637A1",
+      "SINGLETON_HUPD_US20160213332A1",
+      "SINGLETON_HUPD_V3_US20160122698A1",
+      "SINGLETON_HUPD_V3_US20160146823A1",
+      "SINGLETON_HUPD_V3_US20170208755A1"
+    ],
+    "budget_report": {
+      "model_context_limit_tokens": 6144,
+      "system_instruction_reserve_tokens": 950,
+      "user_invention_tokens_estimated": 133,
+      "output_reserve_tokens": 2600,
+      "evidence_budget_tokens": 1844,
+      "evidence_tokens_used_estimated": 783,
+      "total_prompt_tokens_estimated": 2319,
+      "token_count_method": "ESTIMATED_CHAR_DIV_4_MAX_WORD_1_3",
+      "is_exact_tokenizer": false,
+      "silent_truncation_applied": false,
+      "included_evidence_count": 5,
+      "omitted_passages_due_to_budget": [
+        {
+          "publication_number": "US20170208755A1",
+          "chunk_id": "US20170208755A1_DESCRIPTION_0023",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 458,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20170208755A1",
+          "chunk_id": "US20170208755A1_DESCRIPTION_0005",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 510,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160128637A1",
+          "chunk_id": "US20160128637A1_DESCRIPTION_0059",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 502,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160128637A1",
+          "chunk_id": "US20160128637A1_DESCRIPTION_0069",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 513,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160146823A1",
+          "chunk_id": "US20160146823A1_DESCRIPTION_0141",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 514,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160146823A1",
+          "chunk_id": "US20160146823A1_DESCRIPTION_0063",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 513,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160213332A1",
+          "chunk_id": "US20160213332A1_DESCRIPTION_0004",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 545,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160213332A1",
+          "chunk_id": "US20160213332A1_DESCRIPTION_0007",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 501,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160122698A1",
+          "chunk_id": "US20160122698A1_DESCRIPTION_0041",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 522,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        },
+        {
+          "publication_number": "US20160122698A1",
+          "chunk_id": "US20160122698A1_DESCRIPTION_0036",
+          "section_type": "DESCRIPTION",
+          "estimated_tokens": 502,
+          "reason": "PER_PATENT_TOKEN_BUDGET_EXCEEDED"
+        }
+      ],
+      "user_invention_exceeds_reserve": false,
+      "schema_reserve_tokens": 200,
+      "wrapper_overhead_tokens_estimated": 253,
+      "dynamic_evidence_budget_used": 1844,
+      "exact_provider_input_tokens": 2347,
+      "exact_provider_output_tokens": 1435,
+      "warnings": [
+        "10 passages omitted explicitly (no silent truncation)."
+      ]
+    },
+    "abstention_triggered": false,
+    "abstention_reason": null,
+    "scope_warnings": [
+      "CORPUS_SCOPE_LIMITATION: Local verified full-text corpus contains text only; patent drawings/figures and prosecution history are NOT included and NOT examined.",
+      "NO_NOVELTY_CLAIM: Absence or presence of matches does NOT establish novelty, patentability, or freedom to operate.",
+      "LANGUAGE_MISMATCH_DETECTED: Declared query_language='en' but detected 'tr' from text.",
+      "GLOSSARY_NOT_FULL_TRANSLATOR: Deterministic technical dictionary expansion was applied without fabricating absent features; unsupported Turkish terms are reported transparently.",
+      "UNSUPPORTED_TURKISH_TERMS_COUNT:3",
+      "INELIGIBLE_EXCLUDED_BEFORE_TOPK: Excluded 49 non-RAG-eligible (HTML_SNIPPET_VERIFIED_ONLY / unverified) records prior to Top-K selection.",
+      "CONTEXT_BUDGET_OMISSIONS: Omitted 10 passages due to token budget (zero silent truncation)."
+    ],
+    "injection_risk_flags": [],
+    "retrieval_latency_ms": 510.18,
+    "evidence_build_latency_ms": 3.65,
+    "created_at_utc": "2026-12-24T14:18:54.500499+00:00",
+    "drawings_in_corpus": false,
+    "prosecution_history_in_corpus": false,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "language_info": {
+      "ui_language": "tr",
+      "query_language": "en",
+      "retrieval_language": "en",
+      "output_language": "tr",
+      "original_text": "Sıcaklık Telafili Güneş Enerjili Damla Sulama Düzeneği\nOpen-Field Drop Sensor Measures Soil Temperature Changes in Ambient Soil Temperatures.\nAutomates Solenoid Dropping Timing Using Capacitive Soil Moisture Sensor and Thermal Compensation with Solar Panel.\nCapacitive soil moisture sensor, temperature sensor, solar panel, solenoid valve, microcontroller:\n1. Measure Soil Moisture and Temperature. 2. Apply thermal compensation. 3. Automatic valve control. temperature compensation drip irrigation solar cell apparatus measurement",
+      "retrieval_query": "temperature telafili enerjili drip irrigation apparatus open-field drop sensor measures soil changes in ambient temperatures automates solenoid dropping timing using capacitive moisture and thermal compensation with panel valve 1 measure 2 apply 3 automatic control cell measurement",
+      "is_expanded": true,
+      "is_complete_translation": false,
+      "glossary_source": "BASE_44_PLUS_DRAFTING_EXTENDED_V1",
+      "glossary_size": 228,
+      "matched_mappings": [
+        {
+          "turkish": "damla sulama",
+          "english": "drip irrigation"
+        },
+        {
+          "turkish": "sıcaklık",
+          "english": "temperature"
+        },
+        {
+          "turkish": "düzeneği",
+          "english": "apparatus"
+        },
+        {
+          "turkish": "sensor",
+          "english": "sensor"
+        }
+      ],
+      "preserved_acronyms_and_units": [],
+      "unsupported_terms": [
+        "güneş",
+        "solar",
+        "microcontroller"
+      ],
+      "language_mismatch_detected": true,
+      "warnings": [
+        "LANGUAGE_MISMATCH_DETECTED: Declared query_language='en' but detected 'tr' from text.",
+        "GLOSSARY_NOT_FULL_TRANSLATOR: Deterministic technical dictionary expansion was applied without fabricating absent features; unsupported Turkish terms are reported transparently.",
+        "UNSUPPORTED_TURKISH_TERMS_COUNT:3"
+      ]
+    },
+    "retrieved_patent_count": 609,
+    "selected_candidate_patent_count": 5,
+    "contributing_evidence_patent_count": 5,
+    "contributing_evidence_family_count": 5,
+    "evidence_passage_count": 5,
+    "contributing_patents": [
+      {
+        "publication_number": "US20170208755A1",
+        "official_title": "FLOW CONTROL CENTER",
+        "patent_family": "SINGLETON_HUPD_V3_US20170208755A1",
+        "retrieval_score": 36.1677,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/15008348.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_AND_RAW_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 20,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 213
+      },
+      {
+        "publication_number": "US20160128637A1",
+        "official_title": "Apparatus for Generating Data Output Containing Physiological and Motion-Related Information",
+        "patent_family": "SINGLETON_HUPD_US20160128637A1",
+        "retrieval_score": 29.7256,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14996332.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_SHA256_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 20,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 431
+      },
+      {
+        "publication_number": "US20160146823A1",
+        "official_title": "METHODS, COMPOSITIONS AND SYSTEMS FOR MICROFLUIDIC ASSAYS",
+        "patent_family": "SINGLETON_HUPD_V3_US20160146823A1",
+        "retrieval_score": 28.3904,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14903012.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_AND_RAW_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 110,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 80
+      },
+      {
+        "publication_number": "US20160213332A1",
+        "official_title": "MEASURING APPARATUS AND MEASURING METHOD",
+        "patent_family": "SINGLETON_HUPD_US20160213332A1",
+        "retrieval_score": 26.9154,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14996924.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_SHA256_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 12,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 137
+      },
+      {
+        "publication_number": "US20160122698A1",
+        "official_title": "APPARATUS AND METHOD FOR DETECTING AND IDENTIFYING MICROORGANISMS",
+        "patent_family": "SINGLETON_HUPD_V3_US20160122698A1",
+        "retrieval_score": 26.8559,
+        "source_url": "https://huggingface.co/datasets/HUPD/hupd/resolve/main/data/sample-jan-2016.tar.gz#sample/2016/14993597.json",
+        "source_name": "HUPD: Harvard USPTO Patent Dataset (sample-jan-2016)",
+        "source_verification_status": "MANIFEST_AND_RAW_VERIFIED",
+        "text_availability_status": "CLAIMS_AND_DESCRIPTION_VERIFIED",
+        "has_claims": true,
+        "claims_count": 12,
+        "rag_evidence_eligible": true,
+        "included_evidence_passages": 1,
+        "estimated_tokens_included": 175
+      }
+    ]
+  },
+  "draft_data": {
+    "schema_version": "PATENT_DRAFT_SCHEMA_V1",
+    "output_language": "tr",
+    "generation_mode": "RAG",
+    "section_1_title_and_field": {
+      "title": "Sıcaklık Telafili Güneş Enerjili Damla Sulama Düzeneği",
+      "technical_field": "Güneş enerji ile çalışan damla sulama sistemleri ve sensörlerin tasarımı ve uygulaması için bir teknoloji alanıdır.",
+      "non_binding_cpc_hints": [
+        "G01N"
+      ]
+    },
+    "section_2_background_and_problem": {
+      "prior_art_references": [
+        {
+          "evidence_id": "EV-01",
+          "publication_number": "US...A1",
+          "summary": "Bu belge, açık arazi damla sulama sensörlerinin toprak sıcaklığı değişimi sırasında ölçüm yapma hatasını gösterir. "
+        }
+      ],
+      "technical_problem": "Belgelerdeki kaynaklar, damla sulama sistemleri için kullanılan sensorlerin ve elektriksel kontrol sisteminin uyumlu şekilde çalışması konusunda sorunları öne çıkarmaktadır.",
+      "prior_art_limitations": [
+        {
+          "statement": "Güneş enerjili bir birim, kapasitif toprak nem sensörü ve sıcaklık telafisi kullanarak solenoid vana sulama zamanlamasını otomatik ayarlayan belge, açık arazi damla sulama sensörlerinin toprak sıcaklığı değişimi sırasında ölçüm yapma hatasına sahip olduğunu gösterir. ",
+          "evidence_ids": [
+            "EV-01"
+          ]
+        }
+      ]
+    },
+    "section_3_detailed_description": {
+      "overview": "Bu sistem, güneş enerjili bir birim, kapasitif toprak nem sensörü ve sıcaklık telafısı kullanılarak, damla sulamasının optimal zamanlama için kullanılan solenoid vana kontrolü içerir.",
+      "user_disclosed_features": [
+        "kapasitif toprak nem sensörü",
+        "sıcaklık sensörü"
+      ],
+      "components": [
+        {
+          "name": "Solenoid Vana",
+          "role": "solenoid vana sulama zamanlaması",
+          "origin": "USER_DISCLOSED"
+        },
+        {
+          "name": "Güneş Pili",
+          "role": "gündüz ve gece kullanımını destekleyen güneş enerjisi kaynağı",
+          "origin": "USER_DISCLOSED"
+        }
+      ],
+      "working_mechanism": "1. Toprak nemi ve sıcaklık ölçülür. 2. Sıcaklık telafısı uygulanır. 3. Vana otomatik kontrol edilir.",
+      "model_technical_suggestions": []
+    },
+    "section_4_draft_claims": {
+      "independent_claims": [
+        {
+          "claim_number": 1,
+          "claim_text": "Güneş enerjili bir solenoid vana sulama sistemini kullanarak damla sulamasının optimal zamanlamasını gerçekleştiren bir sistem, said system comprising a capacitive soil moisture sensor and a temperature sensing device for measuring the level of soil moisture and emitting a signal corresponding to the level of soil moisture to a computing device; and an electro-actuated valve configured to control flow based on signals from said sensors. Said system further comprises a battery mounted to the main circuit board and may be charged via a USB charge port, wherein said electro-actuated valve is a solenoid valve. Said system includes at least one aperture in its housing through which sound can pass, and said cover also includes light transmissive material in a portion thereof that is referred to as a light-guiding region, with optical communication between said light-transmissive material and an optical emitter and detectors located within said light-guiding region. Said system further comprises a thermopile used as a heat sensor for measuring thermal radiation from the ear of a subject via acoustic apertures, and additional or other sensors aligned towards the tympanic membrane to sense other forms of energy such as acoustic, mechanical, chemical, optical, or nuclear energy from the tympanic membrane region; wherein said electro-actuated valve is configured to control flow based on signals emitted by said temperature sensing device and said soil moisture sensor.",
+          "referenced_components": [
+            "solenoid vana",
+            "kapasitif toprak nem sensörü"
+          ]
+        }
+      ],
+      "dependent_claims": [
+        {
+          "claim_number": 2,
+          "depends_on_claim": 1,
+          "claim_text": "Sistem, solenoid vana sulama zamanlaması için kullanılan elektriksel kontrol sisteminin uyumlu şekilde çalışması konusunda belirtilmiştir. Bu sistemdeki solenoid vana, damla sulamasının optimal zamanlama için kullanılabilecek ve günde ve gece kullanımını destekleyecek bir solenoid vana olarak tasarlanmıştır.",
+          "referenced_components": [
+            "solenoid vana"
+          ]
+        }
+      ]
+    },
+    "assumptions_requiring_user_verification": [
+      "Güneş enerjili bir solenoid vana sulama sistemini kullanarak damla sulamasının optimal zamanlamasını gerçekleştiren bir sisteminin uygun şekilde çalışması",
+      "Sistemdeki solenoid vana, damla sulamasının optimal zamanlaması için kullanılan ve günde ve geze kullanımına yönelik bir solenoid vana olarak tasarlanmış olması"
+    ],
+    "missing_information_and_user_questions": [
+      "Kapasitif toprak nem sensörü ve sıcaklık telafısı arasındaki iletişim durumu hakkında daha fazla bilgi edinebilir miyim?",
+      "Güneş enerjili bir solenoid vana sulama sistemini kullanarak damla sulamasının nasıl optimal zamanlama yapılacağını açıklayabilir misiniz?"
+    ],
+    "legal_disclaimer": "HUKUKİ UYARI: Bu patent ön taslağı yalnızca yerel olarak taranan sınırlı patent belgelerine ve kullanıcının beyanına dayalı araştırma/taslak desteğidir. Resmi patent ofisi incelemesi (TÜRKPATENT, USPTO, EPO) veya patent vekili görüşü yerine geçmez; yenilik, patentlenebilirlik, tescil veya ihlal etmeme garantisi vermez."
+  },
+  "verification_report": {
+    "overall_status": "INVALID_CITATION",
+    "schema_valid": true,
+    "sections_complete": true,
+    "total_citations_checked": 2,
+    "valid_mechanical_citations": 1,
+    "invalid_citations_count": 1,
+    "exact_quotes_checked": 0,
+    "exact_quotes_verified": 0,
+    "unsupported_assertions_count": 0,
+    "claim_references_valid": false,
+    "claim_issues_count": 1,
+    "ungrounded_numeric_flags_count": 0,
+    "legal_guarantee_flags_count": 0,
+    "injection_leak_flags_count": 0,
+    "issues": [
+      {
+        "code": "PUBLICATION_NUMBER_MISMATCH",
+        "severity": "ERROR",
+        "status": "INVALID_CITATION",
+        "field_path": "section_2_background_and_problem.prior_art_references[0]",
+        "message": "Cited publication 'US...A1' != evidence publication 'US20170208755A1'.",
+        "evidence_id": "EV-01"
+      },
+      {
+        "code": "CLAIM_COMPONENT_NOT_IN_DESCRIPTION",
+        "severity": "WARNING",
+        "status": "REQUIRES_HUMAN_REVIEW",
+        "field_path": "section_4_draft_claims[claim=1]",
+        "message": "Component 'kapasitif toprak nem sensörü' referenced in claim is absent from Section 3 components.",
+        "evidence_id": null
+      }
+    ],
+    "phantom_publication_events_count": 0,
+    "phantom_publications": [],
+    "citation_validity_rate": 0.5,
+    "invalid_citation_rate": 0.5,
+    "exact_quote_verification_rate": null,
+    "unsupported_assertion_scope": "SECTION_2_PRIOR_ART_LIMITATIONS_WITHOUT_EVIDENCE_ID",
+    "semantic_support_note": "Mechanical citation/quote presence does NOT prove semantic or legal support; all substantive technical claims carry REQUIRES_HUMAN_REVIEW."
+  },
+  "llm_usage": {
+    "input_tokens": 2347,
+    "output_tokens": 1435,
+    "total_tokens": 3782,
+    "is_exact": true
+  },
+  "latencies_ms": {
+    "retrieval_ms": 510.18,
+    "evidence_build_ms": 3.65,
+    "generation_ms": 37384.13,
+    "verification_ms": 2.58,
+    "total_ms": 37933.61
+  },
+  "error_code": null,
+  "error_message": null,
+  "warnings": [
+    "CORPUS_SCOPE_LIMITATION: Local verified full-text corpus contains text only; patent drawings/figures and prosecution history are NOT included and NOT examined.",
+    "NO_NOVELTY_CLAIM: Absence or presence of matches does NOT establish novelty, patentability, or freedom to operate.",
+    "LANGUAGE_MISMATCH_DETECTED: Declared query_language='en' but detected 'tr' from text.",
+    "GLOSSARY_NOT_FULL_TRANSLATOR: Deterministic technical dictionary expansion was applied without fabricating absent features; unsupported Turkish terms are reported transparently.",
+    "UNSUPPORTED_TURKISH_TERMS_COUNT:3",
+    "INELIGIBLE_EXCLUDED_BEFORE_TOPK: Excluded 49 non-RAG-eligible (HTML_SNIPPET_VERIFIED_ONLY / unverified) records prior to Top-K selection.",
+    "CONTEXT_BUDGET_OMISSIONS: Omitted 10 passages due to token budget (zero silent truncation)."
+  ],
+  "done_reason": "stop",
+  "structured_output_mode": "OLLAMA_JSON_SCHEMA",
+  "schema_version": "PATENT_DRAFT_SCHEMA_V1",
+  "prompt_version": "PATENT_DRAFT_PROMPT_V3",
+  "ollama_version": "0.40.25",
+  "tokens_per_sec": 49.19,
+  "estimated_prompt_tokens": 2129,
+  "attempts_used": 1,
+  "attempt_history": [
+    {
+      "attempt": 1,
+      "ok": true,
+      "done_reason": "stop",
+      "latency_ms": 37384.12,
+      "in_tok": 2347,
+      "out_tok": 1435,
+      "tokens_per_sec": 49.19
+    }
+  ]
+}

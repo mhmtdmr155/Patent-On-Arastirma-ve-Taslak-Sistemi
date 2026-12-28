@@ -8,8 +8,10 @@ Ana Streamlit Uygulaması (PAT-0005 / PAT-0305 / PAT-0610-D01 Gate A6 / PAT-0620
 - Katman C (İzinli Harici Keşif): Varsayılan kapalı, kullanıcı onaylı ve öngörünümlü USPTO Open Data Portal (ODP) metadata keşfi (RAG kanıtı değildir).
 """
 
+import hashlib
 from pathlib import Path
 from typing import Any, Optional
+import uuid
 import streamlit as st
 
 from src.data.providers.uspto_odp import USPTOOpenDataPortalProvider, preview_external_query
@@ -117,6 +119,8 @@ def initialize_session_state() -> None:
         "last_search_context": None,
         "external_discovery_enabled": False,
         "external_user_confirmed": False,
+        "external_session_nonce": uuid.uuid4().hex[:12],
+        "external_consent_binding": None,
         "external_results": [],
         "external_unique_results": [],
         "external_duplicate_results": [],
@@ -128,6 +132,11 @@ def initialize_session_state() -> None:
         "edited_draft": None,
         "selected_ranking_method": "BM25",
         "generation_settings": {"language": "tr"},
+        "rag_feature_enabled": False,
+        "rag_ui_lang": "tr",
+        "rag_last_result": None,
+        "rag_last_markdown": None,
+        "rag_last_status": None,
         "form_feedback_msg": None,
         "form_feedback_type": None,
     }
@@ -153,8 +162,9 @@ def get_catalog_searcher(db_path_str: str = str(DEFAULT_DB_PATH)) -> PatentCatal
 
 
 def _clear_external_state() -> None:
-    """Harici keşif katmanına ait oturum alanlarını temizler."""
+    """Harici keşif katmanına ait oturum alanlarını ve sorgu-bağlı onayı temizler."""
     st.session_state["external_user_confirmed"] = False
+    st.session_state["external_consent_binding"] = None
     st.session_state["external_results"] = []
     st.session_state["external_unique_results"] = []
     st.session_state["external_duplicate_results"] = []
@@ -179,6 +189,9 @@ def reset_invention_state() -> None:
     st.session_state["comparison_data"] = {}
     st.session_state["generated_draft"] = None
     st.session_state["edited_draft"] = None
+    st.session_state["rag_last_result"] = None
+    st.session_state["rag_last_markdown"] = None
+    st.session_state["rag_last_status"] = None
     st.session_state["form_feedback_msg"] = "Buluş formu temizlendi. Yeni buluş bilgilerini girebilirsiniz."
     st.session_state["form_feedback_type"] = "info"
 
@@ -221,6 +234,9 @@ def save_invention(
         st.session_state["comparison_data"] = {}
         st.session_state["generated_draft"] = None
         st.session_state["edited_draft"] = None
+        st.session_state["rag_last_result"] = None
+        st.session_state["rag_last_markdown"] = None
+        st.session_state["rag_last_status"] = None
 
     st.session_state["current_invention"] = validated_data
     st.session_state["form_feedback_msg"] = f"Buluş bilgileri başarıyla kaydedildi: \"{validated_data['title']}\""
@@ -334,6 +350,8 @@ def execute_external_discovery(
     user_confirmed: bool = False,
     provider: Optional[USPTOOpenDataPortalProvider] = None,
     limit: int = 5,
+    expected_sanitized_query: Optional[str] = None,
+    expected_target_endpoint: Optional[str] = None,
 ) -> dict[str, Any]:
     """
     Katman C (İzinli Harici Keşif): USPTO ODP üzerinden yalnızca kullanıcı onayı ve
@@ -350,15 +368,17 @@ def execute_external_discovery(
         st.session_state["external_query_preview"] = None
         return {"status": "EMPTY_QUERY", "results": [], "error": st.session_state["external_error"]}
 
-    preview = preview_external_query(cleaned_query)
+    prov = provider if provider is not None else USPTOOpenDataPortalProvider()
+    preview = preview_external_query(cleaned_query, target_endpoint=prov.search_url)
     st.session_state["external_query_preview"] = preview
     st.session_state["current_query"] = cleaned_query
 
-    prov = provider if provider is not None else USPTOOpenDataPortalProvider()
     outcome = prov.discover_with_status(
         query=cleaned_query,
         limit=limit,
         user_confirmed=user_confirmed,
+        expected_sanitized_query=expected_sanitized_query,
+        expected_target_endpoint=expected_target_endpoint,
     )
     status = outcome.get("status", "UNKNOWN")
     raw_ext = [
@@ -425,9 +445,10 @@ def render_ui() -> None:
     st.caption("Buluş bilgilerinizi girerek genel katalog keşfi ve doğrulanmış tam metin pasaj araması yapabilirsiniz.")
 
     st.info(
-        "📌 **Sistem Durumu:** Yerel buluş kaydı, doğrulanmış pasaj araması (`TECHNICAL_EVIDENCE_SEARCH`) ve "
-        "SQLite FTS5 genel katalog keşfi (`BROAD_DISCOVERY`) aktiftir. ML yeniden sıralama (`ML_NOT_TRAINED`) "
-        "ve RAG taslak üretim modülleri sonraki aşamalarda sisteme entegre edilecektir."
+        "📌 **Sistem Durumu:** `26.857` metadata kataloğu (`BROAD_DISCOVERY`), `609` yerel tam metin patenti "
+        "(`560` RAG-uygun HUPD tam metin + `49` sınırlı HTML kaydı) ve opsiyonel **Modüler Yerel-LLM RAG Ön Taslak** "
+        "modülü aktiftir. Varsayılan arama: **BM25**. Üretim ML: **`ML_NOT_TRAINED / NOT_READY`** "
+        "(deneysel `AI_EXPERIMENTAL_ONLY` ayrıdır). İnsan uzman değerlendirmesi: `HUMAN_EXPERT_REVIEW_PENDING`."
     )
 
     if st.session_state.get("form_feedback_msg"):
@@ -664,8 +685,15 @@ def render_ui() -> None:
         if ext_enabled:
             ext_provider = USPTOOpenDataPortalProvider()
             ext_access = ext_provider.check_access()
-            preview_obj = preview_external_query(query_text.strip())
+            preview_obj = preview_external_query(query_text.strip(), target_endpoint=ext_provider.search_url)
             st.session_state["external_query_preview"] = preview_obj
+            sess_nonce = str(st.session_state.get("external_session_nonce") or "")
+            cur_binding = hashlib.sha256(
+                f"{sess_nonce}|{preview_obj['target_endpoint']}|{preview_obj['sanitized_query']}".encode("utf-8")
+            ).hexdigest().lower()
+            if st.session_state.get("external_consent_binding") != cur_binding:
+                st.session_state["external_user_confirmed"] = False
+                st.session_state["external_consent_binding"] = cur_binding
 
             with st.container(border=True):
                 st.markdown("**Katman C — USPTO ODP Harici Metadata Keşfi (Gizlilik Önizlemesi & Açık Onay)**")
@@ -675,6 +703,11 @@ def render_ui() -> None:
                 )
                 st.code(preview_obj["sanitized_query"] or "(Sorgu metni henüz boş)", language="text")
                 st.caption(preview_obj["privacy_notice"])
+                if preview_obj.get("confidential_disclosure_warning") or preview_obj.get("any_redaction_applied"):
+                    st.warning(
+                        "⚠️ Gizlilik uyarısı: Sorgu kırpıldı veya maskelendi. Kırpma/maskeleme tek başına gizlilik "
+                        "garantisi değildir; gizli buluş metni veya kişisel bilgi göndermeyin."
+                    )
 
                 if ext_access.value != "AVAILABLE":
                     st.info(
@@ -682,10 +715,11 @@ def render_ui() -> None:
                         "Ücretsiz USPTO.gov hesabı ile `USPTO_ODP_API_KEY` tanımlandığında etkinleşir; yerel arama normal şekilde çalışmaya devam eder."
                     )
 
+                ext_confirm_key = f"external_user_confirmed_chk_{cur_binding[:12]}"
                 ext_confirm = st.checkbox(
                     "Yukarıdaki kısaltılmış teknik sorgunun yalnızca USPTO ODP API'sine gönderilmesini onaylıyorum",
-                    value=st.session_state.get("external_user_confirmed", False),
-                    key="external_user_confirmed_chk",
+                    value=bool(st.session_state.get("external_user_confirmed", False)),
+                    key=ext_confirm_key,
                 )
                 st.session_state["external_user_confirmed"] = ext_confirm
 
@@ -703,6 +737,8 @@ def render_ui() -> None:
                             cleaned_ext_q,
                             user_confirmed=ext_confirm,
                             provider=ext_provider,
+                            expected_sanitized_query=preview_obj["sanitized_query"],
+                            expected_target_endpoint=preview_obj["target_endpoint"],
                         )
                         st.rerun()
 
@@ -846,25 +882,50 @@ def render_ui() -> None:
                     if eres.get("snippet"):
                         st.caption(eres["snippet"])
 
+        # Opsiyonel Feature-Flagged RAG Ön Taslak Modülü (Varsayılan Kapalı — PAT-0800-D01)
+        st.markdown("---")
+        rag_enabled = st.checkbox(
+            "Opsiyonel RAG Ön Taslak Asistanını Göster (Doğrulanmış HUPD Kanıtları — Deneysel)",
+            value=st.session_state.get("rag_feature_enabled", False),
+            help="Varsayılan kapalıdır. Yalnızca yerel olarak doğrulanmış 560 HUPD belgesini RAG kanıtı olarak kullanır; LLM yoksa sahte taslak üretmez.",
+            key="rag_feature_enabled_chk",
+        )
+        st.session_state["rag_feature_enabled"] = rag_enabled
+        if rag_enabled:
+            from src.ui.rag_draft_view import render_rag_draft_section
+            try:
+                rag_engine = get_search_engine(
+                    "GENERAL_V3",
+                    state_sig=get_corpus_state_signature("GENERAL_V3"),
+                )
+                render_rag_draft_section(current_inv, rag_engine)
+            except Exception as rag_exc:
+                st.error(f"RAG modülü başlatılamadı (GENERAL_V3): {rag_exc}")
+
     st.markdown("---")
-    st.subheader("3. Sonraki Geliştirme Aşamaları")
+    st.subheader("3. Sistem Modül Durumları")
 
     col_m1, col_m2, col_m3 = st.columns(3)
 
     with col_m1:
         st.markdown("#### Katman 1: Patent Arama & Sıralama")
-        st.status("BM25 Pasaj Arama Aktif / ML Sıralama Henüz geliştirilmedi (Gelecek Aşama)", state="complete")
-        st.caption("BM25Okapi ve FTS5 Katalog devrede. ML Logistic Regression (`ML_NOT_TRAINED`) bekliyor.")
+        st.status("BM25 Aktif (26.857 Katalog / 609 Yerel) | Üretim ML: ML_NOT_TRAINED", state="complete")
+        st.caption(
+            "Varsayılan sıralama: `BM25Okapi` (`560` RAG-uygun HUPD + `49` HTML sınırlı). "
+            "Deneysel ML (`AI_EXPERIMENTAL_ONLY`) ayrı tutulur."
+        )
 
     with col_m2:
-        st.markdown("#### Katman 2: RAG ve Patent Ön Taslağı")
-        st.status("Henüz geliştirilmedi (Gelecek Aşama)", state="error")
-        st.caption("Doğrulanmış patent pasajları ile kaynaklı patent ön taslağı üretimi.")
+        st.markdown("#### Katman 2: Modüler RAG & Patent Ön Taslağı")
+        from src.ui.rag_draft_view import get_live_llm_status_badge
+        rag_lbl, rag_state = get_live_llm_status_badge()
+        st.status(rag_lbl, state=rag_state)
+        st.caption("Aşama A–F modüler üretim, ilgililik filtresi, metadata hydration ve kontaminasyon doğrulayıcısı aktif.")
 
     with col_m3:
         st.markdown("#### Katman 3: Bilimsel Değerlendirme")
-        st.status("Henüz geliştirilmedi (Gelecek Aşama)", state="error")
-        st.caption("BM25 vs. ML ve Salt LLM vs. RAG karşılaştırmalı başarım analizleri.")
+        st.status("Otomatik Deneyler Aktif | İnsan Uzman: HUMAN_EXPERT_REVIEW_PENDING", state="running")
+        st.caption("0 gerçek insan etiketi; 77 kilitli final test adayı dokunulmadan korunmaktadır.")
 
 
 if __name__ == "__main__":

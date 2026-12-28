@@ -170,7 +170,8 @@ def test_t23_corrupt_files_raise_explicit_errors(tmp_path: Path) -> None:
 
 def test_t24_streamlit_app_displays_official_titles_and_inventors() -> None:
     """T24: Streamlit UI renders official titles and inventor names correctly in search results."""
-    at = AppTest.from_file(APP_PATH)
+    # GENERAL_V3 (37,506 chunks) cold BM25 init measured ~6.8s–8.5s (> AppTest default 3s).
+    at = AppTest.from_file(APP_PATH, default_timeout=15.0)
     at.run()
 
     # Enter valid invention to unlock search UI
@@ -186,7 +187,7 @@ def test_t24_streamlit_app_displays_official_titles_and_inventors() -> None:
     search_input.input("soil moisture sensor")
 
     search_btn = [b for b in at.button if "Patent Ara" in b.label][0]
-    search_btn.click().run()
+    search_btn.click().run(timeout=15.0)
 
     results = at.session_state["search_results"]
     assert len(results) == 5
@@ -207,7 +208,8 @@ def test_t24_streamlit_app_displays_official_titles_and_inventors() -> None:
 
 def test_t25_invention_change_clears_search_state() -> None:
     """T25: Modifying and saving the invention resets search_results and current_query."""
-    at = AppTest.from_file(APP_PATH)
+    # GENERAL_V3 (37,506 chunks) cold BM25 init measured ~6.8s–8.5s (> AppTest default 3s).
+    at = AppTest.from_file(APP_PATH, default_timeout=15.0)
     at.run()
 
     # 1. First invention
@@ -221,7 +223,7 @@ def test_t25_invention_change_clears_search_state() -> None:
     search_input = [ti for ti in at.text_input if "Arama Sorgusu" in ti.label][0]
     search_input.input("soil moisture sensor")
     search_btn = [b for b in at.button if "Patent Ara" in b.label][0]
-    search_btn.click().run()
+    search_btn.click().run(timeout=15.0)
 
     assert len(at.session_state["search_results"]) > 0
     assert at.session_state["current_query"] == "soil moisture sensor"
